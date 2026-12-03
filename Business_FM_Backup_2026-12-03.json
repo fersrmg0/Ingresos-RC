@@ -1,0 +1,186 @@
+{
+  "app": "Business F&M",
+  "brandMark": "FIM",
+  "currency": "GBP",
+  "exportedAt": "2026-12-03T12:32:16.211Z",
+  "data": {
+    "clients": [
+      {
+        "id": "cli_1796299748036_h9i",
+        "name": "Ursula Tucker",
+        "rate": 16
+      },
+      {
+        "id": "cli_1796299759588_get",
+        "name": "Keith",
+        "rate": 15
+      },
+      {
+        "id": "cli_1796299770532_ued",
+        "name": "Sharon",
+        "rate": 19.5
+      },
+      {
+        "id": "cli_1796299779361_rpf",
+        "name": "Ada",
+        "rate": 18.5
+      },
+      {
+        "id": "cli_1796299789424_gkq",
+        "name": "Oly",
+        "rate": 19.5
+      },
+      {
+        "id": "cli_1796299803772_0v8",
+        "name": "Holly",
+        "rate": 19.5
+      },
+      {
+        "id": "cli_1796299813877_wbw",
+        "name": "Jack",
+        "rate": 19.5
+      },
+      {
+        "id": "cli_1796299825238_er8",
+        "name": "Rebecca",
+        "rate": 19.5
+      },
+      {
+        "id": "cli_1796299836840_t09",
+        "name": "Kieran",
+        "rate": 19.5
+      },
+      {
+        "id": "cli_1796299848967_z5p",
+        "name": "Hill",
+        "rate": 19.5
+      },
+      {
+        "id": "cli_1796299857789_d3b",
+        "name": "Leo",
+        "rate": 22.5
+      },
+      {
+        "id": "cli_1796299866377_dkz",
+        "name": "Norman",
+        "rate": 16
+      },
+      {
+        "id": "cli_1796299885056_22a",
+        "name": "Arabe",
+        "rate": 22.5
+      }
+    ],
+    "staff": [
+      {
+        "id": "stf_1796299692316_mb0",
+        "name": "Fernando Rosales"
+      },
+      {
+        "id": "stf_1796299699328_1e4",
+        "name": "Morena Rodriguez"
+      },
+      {
+        "id": "stf_1796299720552_53v",
+        "name": "RC Cleaning"
+      }
+    ],
+    "incomes": [
+      {
+        "id": "inc_1796299959704_92nv",
+        "date": "2026-11-30",
+        "clientId": "cli_1796299748036_h9i",
+        "clientName": "Ursula Tucker",
+        "hours": 7,
+        "rate": 16,
+        "total": 112,
+        "method": "Transferencia",
+        "staffId": "stf_1796299692316_mb0",
+        "staffName": "Fernando Rosales"
+      },
+      {
+        "id": "inc_1796299974300_rv13",
+        "date": "2026-11-30",
+        "clientId": "cli_1796299759588_get",
+        "clientName": "Keith",
+        "hours": 4,
+        "rate": 15,
+        "total": 60,
+        "method": "Transferencia",
+        "staffId": "stf_1796299692316_mb0",
+        "staffName": "Fernando Rosales"
+      },
+      {
+        "id": "inc_1796299994098_au2o",
+        "date": "2026-11-30",
+        "clientId": "cli_1796299836840_t09",
+        "clientName": "Kieran",
+        "hours": 2,
+        "rate": 19.5,
+        "total": 39,
+        "method": "Transferencia",
+        "staffId": "stf_1796299699328_1e4",
+        "staffName": "Morena Rodriguez"
+      },
+      {
+        "id": "inc_1796300027931_1kcs",
+        "date": "2026-12-02",
+        "clientId": "cli_1796299748036_h9i",
+        "clientName": "Ursula Tucker",
+        "hours": 4,
+        "rate": 16,
+        "total": 64,
+        "method": "Transferencia",
+        "staffId": "stf_1796299692316_mb0",
+        "staffName": "Fernando Rosales"
+      },
+      {
+        "id": "inc_1796300044204_3e3e",
+        "date": "2026-12-02",
+        "clientId": "cli_1796299770532_ued",
+        "clientName": "Sharon",
+        "hours": 4,
+        "rate": 19.5,
+        "total": 78,
+        "method": "Transferencia",
+        "staffId": "stf_1796299699328_1e4",
+        "staffName": "Morena Rodriguez"
+      },
+      {
+        "id": "inc_1796300055502_fe6e",
+        "date": "2026-12-02",
+        "clientId": "cli_1796299813877_wbw",
+        "clientName": "Jack",
+        "hours": 2,
+        "rate": 19.5,
+        "total": 39,
+        "method": "Transferencia",
+        "staffId": "stf_1796299699328_1e4",
+        "staffName": "Morena Rodriguez"
+      }
+    ],
+    "expenses": [
+      {
+        "id": "exp_1796300117477_nv6w",
+        "date": "2026-11-30",
+        "description": "Car Insurance",
+        "amount": 87.43,
+        "method": "Tarjeta"
+      },
+      {
+        "id": "exp_1796300153983_zdjr",
+        "date": "2026-12-01",
+        "description": "Tax DVLA Mokka",
+        "amount": 1.75,
+        "method": "Tarjeta"
+      },
+      {
+        "id": "exp_1796300179194_c6cb",
+        "date": "2026-12-02",
+        "description": "Plan Internet More",
+        "amount": 16,
+        "method": "Tarjeta"
+      }
+    ]
+  }
+}
