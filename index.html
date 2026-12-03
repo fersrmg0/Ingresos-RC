@@ -501,18 +501,25 @@
 
           <div>
             <label class="block text-xs font-bold text-slate-700 mb-1.5">Forma de Pago</label>
-            <div class="grid grid-cols-2 gap-3">
+            <div class="grid grid-cols-3 gap-2">
               <label class="cursor-pointer">
                 <input type="radio" name="exp-method" value="Cash" checked class="peer sr-only">
-                <div class="p-3 rounded-2xl border-2 border-slate-200 peer-checked:border-amber-500 peer-checked:bg-amber-50/80 flex items-center justify-center gap-2 font-bold text-sm text-slate-600 peer-checked:text-amber-900 transition">
-                  <span>💵</span>
+                <div class="p-3 rounded-2xl border-2 border-slate-200 peer-checked:border-amber-500 peer-checked:bg-amber-50/80 flex flex-col items-center justify-center gap-1 font-bold text-xs text-slate-600 peer-checked:text-amber-900 transition">
+                  <span class="text-lg">💵</span>
                   <span>Cash</span>
                 </div>
               </label>
               <label class="cursor-pointer">
+                <input type="radio" name="exp-method" value="Tarjeta" class="peer sr-only">
+                <div class="p-3 rounded-2xl border-2 border-slate-200 peer-checked:border-violet-500 peer-checked:bg-violet-50/80 flex flex-col items-center justify-center gap-1 font-bold text-xs text-slate-600 peer-checked:text-violet-900 transition">
+                  <span class="text-lg">💳</span>
+                  <span>Tarjeta</span>
+                </div>
+              </label>
+              <label class="cursor-pointer">
                 <input type="radio" name="exp-method" value="Transferencia" class="peer sr-only">
-                <div class="p-3 rounded-2xl border-2 border-slate-200 peer-checked:border-sky-500 peer-checked:bg-sky-50/80 flex items-center justify-center gap-2 font-bold text-sm text-slate-600 peer-checked:text-sky-900 transition">
-                  <span>🏦</span>
+                <div class="p-3 rounded-2xl border-2 border-slate-200 peer-checked:border-sky-500 peer-checked:bg-sky-50/80 flex flex-col items-center justify-center gap-1 font-bold text-xs text-slate-600 peer-checked:text-sky-900 transition">
+                  <span class="text-lg">🏦</span>
                   <span>Transferencia</span>
                 </div>
               </label>
@@ -600,9 +607,9 @@
           <div class="flex items-start justify-between gap-3">
             <div>
               <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-300">Respaldo Manual</span>
-              <h2 class="text-lg font-extrabold mt-0.5">Enviar Backup a fers.rmg@gmail.com</h2>
+              <h2 class="text-lg font-extrabold mt-0.5">Enviar Backup por correo</h2>
               <p class="text-xs text-slate-300 mt-1">
-                Descarga el archivo <code class="text-emerald-300">Business_FM_Backup_YYYY-MM-DD.json</code> y abre tu correo dirigido a <strong class="text-white">fers.rmg@gmail.com</strong> con el resumen completo listo para enviar.
+                Descarga el archivo <code class="text-emerald-300">Business_FM_Backup_YYYY-MM-DD.json</code> y abre tu correo dirigido a <strong id="backup-emails-inline" class="text-white break-all">tus correos</strong> con el resumen completo listo para enviar.
               </p>
             </div>
             <span class="text-2xl">📧</span>
@@ -610,11 +617,23 @@
 
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
             <button onclick="sendBackupToEmail()" class="py-3.5 px-4 rounded-2xl bg-emerald-500 hover:bg-emerald-600 active:scale-[0.99] text-slate-950 font-extrabold text-xs sm:text-sm shadow-md transition flex items-center justify-center gap-2">
-              <span>✉️ Enviar Backup a fers.rmg@gmail.com</span>
+              <span>✉️ Enviar Backup por correo</span>
             </button>
             <button onclick="copySummaryToClipboard()" class="py-3.5 px-4 rounded-2xl bg-white/10 hover:bg-white/15 border border-white/15 text-white font-bold text-xs sm:text-sm transition flex items-center justify-center gap-2">
               <span>📋 Copiar resumen al portapapeles</span>
             </button>
+          </div>
+        </div>
+
+
+        <!-- Correos de respaldo (agregar, editar, eliminar) -->
+        <div class="bg-white p-5 rounded-3xl shadow-2xs border border-slate-200/80 space-y-3">
+          <h3 class="text-sm font-bold text-slate-800">Correos para enviar el respaldo</h3>
+          <p class="text-xs text-slate-500">Agrega los correos que quieras. Puedes corregirlos y guardar, o eliminarlos.</p>
+          <div id="backup-emails-list" class="space-y-2"></div>
+          <div class="flex gap-2">
+            <input id="backup-email-new" type="email" inputmode="email" autocapitalize="off" placeholder="nuevo@correo.com" class="flex-1 min-w-0 px-3 py-2.5 rounded-xl border border-slate-300 text-sm" />
+            <button type="button" onclick="addBackupEmail()" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold">＋ Agregar</button>
           </div>
         </div>
 
@@ -771,7 +790,69 @@
     // 2. PERSISTENCIA EN LOCALSTORAGE Y UTILIDADES DE FECHA / MONEDA (£)
     // =========================================================================
     const STORAGE_KEY = 'business_fm_fim_gbp_db_final_v1';
-    const BACKUP_EMAIL = 'fers.rmg@gmail.com';
+    const BACKUP_EMAILS_KEY = 'business_fm_backup_emails_v1';
+    const DEFAULT_BACKUP_EMAILS = ['fers.rmg@gmail.com'];
+
+    function getBackupEmails() {
+      try {
+        const raw = localStorage.getItem(BACKUP_EMAILS_KEY);
+        if (raw) {
+          const arr = JSON.parse(raw);
+          if (Array.isArray(arr)) return arr.filter(x => typeof x === 'string' && x.trim());
+        }
+      } catch (e) {}
+      return DEFAULT_BACKUP_EMAILS.slice();
+    }
+    function setBackupEmails(list) {
+      try { localStorage.setItem(BACKUP_EMAILS_KEY, JSON.stringify(list)); } catch (e) {}
+    }
+    function isValidEmail(v) { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v); }
+
+    function renderBackupEmails() {
+      const list = getBackupEmails();
+      const box = document.getElementById('backup-emails-list');
+      const inline = document.getElementById('backup-emails-inline');
+      if (inline) inline.textContent = list.length ? list.join(', ') : 'ningún correo (agrega uno abajo)';
+      if (!box) return;
+      if (!list.length) {
+        box.innerHTML = '<p class="text-xs text-slate-400">No hay correos guardados.</p>';
+        return;
+      }
+      box.innerHTML = list.map((em, i) => `
+        <div class="flex gap-2 items-center">
+          <input id="backup-email-${i}" type="email" inputmode="email" autocapitalize="off" value="${escapeHTML(em)}" class="flex-1 min-w-0 px-3 py-2 rounded-xl border border-slate-300 text-sm" />
+          <button type="button" onclick="editBackupEmail(${i})" class="px-3 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">Guardar</button>
+          <button type="button" onclick="deleteBackupEmail(${i})" class="px-3 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-bold">🗑</button>
+        </div>`).join('');
+    }
+    function addBackupEmail() {
+      const input = document.getElementById('backup-email-new');
+      const v = (input.value || '').trim();
+      if (!isValidEmail(v)) { showToast('Escribe un correo válido', '⚠️'); return; }
+      const list = getBackupEmails();
+      if (list.some(x => x.toLowerCase() === v.toLowerCase())) { showToast('Ese correo ya está en la lista', '⚠️'); return; }
+      list.push(v);
+      setBackupEmails(list);
+      input.value = '';
+      renderBackupEmails();
+      showToast('Correo agregado', '✉️');
+    }
+    function editBackupEmail(i) {
+      const v = (document.getElementById('backup-email-' + i).value || '').trim();
+      if (!isValidEmail(v)) { showToast('Escribe un correo válido', '⚠️'); return; }
+      const list = getBackupEmails();
+      list[i] = v;
+      setBackupEmails(list);
+      renderBackupEmails();
+      showToast('Correo actualizado', '✅');
+    }
+    function deleteBackupEmail(i) {
+      const list = getBackupEmails();
+      list.splice(i, 1);
+      setBackupEmails(list);
+      renderBackupEmails();
+      showToast('Correo eliminado', '🗑');
+    }
 
     function getTodayISO() {
       const d = new Date();
@@ -1312,7 +1393,9 @@
         const isInc = item.kind === 'income';
         const methodPill = item.method === 'Cash'
           ? `<span class="text-[10px] font-bold bg-amber-100 text-amber-800 px-1.5 py-0.5 rounded-md">💵 Cash</span>`
-          : `<span class="text-[10px] font-bold bg-sky-100 text-sky-800 px-1.5 py-0.5 rounded-md">🏦 Transf.</span>`;
+          : item.method === 'Tarjeta'
+            ? `<span class="text-[10px] font-bold bg-violet-100 text-violet-800 px-1.5 py-0.5 rounded-md">💳 Tarjeta</span>`
+            : `<span class="text-[10px] font-bold bg-sky-100 text-sky-800 px-1.5 py-0.5 rounded-md">🏦 Transf.</span>`;
 
         return `
           <div class="py-3 flex items-center justify-between gap-2">
@@ -1838,7 +1921,7 @@
       );
     }
 
-    function downloadJSONBackup() {
+    async function downloadJSONBackup() {
       const today = getTodayISO();
       const filename = `Business_FM_Backup_${today}.json`;
       const payload = {
@@ -1848,14 +1931,13 @@
         exportedAt: new Date().toISOString(),
         data: db
       };
-      triggerFileDownload(JSON.stringify(payload, null, 2), filename, 'application/json');
-      showToast(`Descargado ${filename}`, '💾');
+      await triggerFileDownload(JSON.stringify(payload, null, 2), filename, 'application/json');
       return filename;
     }
 
-    function sendBackupToEmail() {
+    async function sendBackupToEmail() {
       const today = getTodayISO();
-      const filename = downloadJSONBackup();
+      const filename = await downloadJSONBackup();
       const summary = generateTextSummary();
       const subject = encodeURIComponent(`Backup Business F&M - ${today}`);
       const body = encodeURIComponent(
@@ -1863,8 +1945,10 @@
         `Archivo de respaldo JSON descargado en tu dispositivo: ${filename}\n` +
         `(Por favor adjunta el archivo ${filename} antes de enviar este correo).`
       );
-      window.location.href = `mailto:${BACKUP_EMAIL}?subject=${subject}&body=${body}`;
-      showToast(`Abriendo correo para ${BACKUP_EMAIL}`, '✉️');
+      const to = getBackupEmails().join(',');
+      if (!to) { showToast('Agrega al menos un correo primero', '⚠️'); return; }
+      window.location.href = `mailto:${to}?subject=${subject}&body=${body}`;
+      showToast('Abriendo correo', '✉️');
     }
 
     function copySummaryToClipboard() {
@@ -1884,7 +1968,7 @@
       document.body.removeChild(textarea);
     }
 
-    function exportCurrentReportCSV() {
+    async function exportCurrentReportCSV() {
       const { start, end } = getReportDateRange();
       const selectedStaff = document.getElementById('report-staff-select').value || 'ALL';
 
@@ -1905,7 +1989,6 @@
       });
 
       triggerFileDownload(csv, `Business_FM_Reporte_${start}_a_${end}.csv`, 'text/csv;charset=utf-8;');
-      showToast('Reporte CSV descargado', '📊');
     }
 
     function importBackupJSON(event) {
@@ -1957,7 +2040,31 @@
       document.getElementById('confirm-modal').classList.add('hidden');
     }
 
-    function triggerFileDownload(content, filename, mimeType) {
+    async function triggerFileDownload(content, filename, mimeType) {
+      const cap = window.Capacitor;
+      const isNative = cap && typeof cap.isNativePlatform === 'function' && cap.isNativePlatform();
+      if (isNative && cap.Plugins && cap.Plugins.Filesystem && cap.Plugins.Share) {
+        try {
+          const written = await cap.Plugins.Filesystem.writeFile({
+            path: filename,
+            data: content,
+            directory: 'CACHE',
+            encoding: 'utf8'
+          });
+          // Abre el menú de Android: el usuario elige dónde guardar (Archivos, Drive, Gmail, WhatsApp...)
+          await cap.Plugins.Share.share({
+            title: filename,
+            dialogTitle: 'Elige dónde guardar el archivo',
+            files: [written.uri]
+          });
+          showToast('Elige dónde guardar: ' + filename, '💾');
+        } catch (err) {
+          const msg = String((err && err.message) || err || '');
+          if (!/cancel/i.test(msg)) showToast('No se pudo guardar el archivo', '⚠️');
+        }
+        return;
+      }
+      // Navegador normal
       const blob = new Blob([content], { type: mimeType });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
@@ -1967,6 +2074,7 @@
       a.click();
       document.body.removeChild(a);
       URL.revokeObjectURL(url);
+      showToast('Descargado ' + filename, '💾');
     }
 
     // =========================================================================
@@ -1977,6 +2085,7 @@
       setReportPeriod('daily');
       setReportTxFilter('all');
       populateReportStaffDropdown();
+      renderBackupEmails();
       switchTab('home');
     });
   </script>
