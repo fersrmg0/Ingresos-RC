@@ -21,6 +21,8 @@ jobs:
       - run: mkdir -p assets && cp icon-only.png icon-foreground.png icon-background.png assets/
       - run: npx @capacitor/assets generate --android
       - run: npx cap sync android
+      - run: mkdir -p ~/.android && cp fm.keystore ~/.android/debug.keystore
+      - run: sed -i "s/versionCode 1/versionCode ${{ github.run_number }}/" android/app/build.gradle
       - name: Build debug APK
         run: cd android && chmod +x gradlew && ./gradlew assembleDebug
       - uses: actions/upload-artifact@v4
