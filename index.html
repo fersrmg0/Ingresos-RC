@@ -1,0 +1,1984 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0f172a" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Business F&M" />
+  <title>Business F&M</title>
+
+  <!-- Web App Manifest Inline para instalación en Android / iOS -->
+  <link rel="manifest" id="pwa-manifest" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Playfair+Display:ital,wght@1,700;1,900&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+      background-color: #e2e8f0;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    .tab-fade {
+      animation: fadeIn 0.18s ease-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .serif-brand-i {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-style: italic;
+    }
+  </style>
+</head>
+<body class="text-slate-800 antialiased pb-24 md:pb-10">
+
+  <!-- Contenedor Principal Responsivo tipo App Móvil -->
+  <div class="max-w-3xl mx-auto min-h-screen bg-slate-50 shadow-2xl md:my-6 md:rounded-3xl md:min-h-[88vh] md:border md:border-slate-200/90 overflow-hidden flex flex-col relative">
+
+    <!-- =================================================================== -->
+    <!-- ENCABEZADO SUPERIOR: ÚNICAMENTE MONOGRAMA "FIM" + "Business F&M"    -->
+    <!-- =================================================================== -->
+    <header class="bg-slate-900 text-white px-5 py-4 rounded-b-3xl shadow-lg sticky top-0 z-30">
+      <div class="flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3.5">
+          <!-- Monograma Estilizado FIM con I elegante tipo marca -->
+          <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-emerald-400 via-teal-500 to-sky-500 p-[2px] shadow-lg shadow-emerald-500/20 shrink-0">
+            <div class="w-full h-full bg-slate-950 rounded-[14px] flex items-center justify-center">
+              <svg viewBox="0 0 68 44" class="w-9 h-6" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="FIM">
+                <!-- F geométrica -->
+                <path d="M7 8H24L22.5 13H13V19.5H20.8L19.4 24.5H12L9.6 36H4.2L7 8Z" fill="#34D399"/>
+                <!-- I estilizada con remates serif y punto superior -->
+                <path d="M29.5 13.5H36.5L36 16.5H34.2L31.6 33H33.5L33 36H26L26.5 33H28.3L30.9 16.5H29L29.5 13.5Z" fill="#FFFFFF"/>
+                <circle cx="34.2" cy="8.2" r="2.6" fill="#38BDF8"/>
+                <!-- M arquitectónica -->
+                <path d="M40.5 8H46.6L49 23.2L55.8 8H61.5L57.2 36H52.2L54.9 17.5L48.9 31H46.1L44.1 17.5L41.4 36H36.5L40.5 8Z" fill="#93C5FD"/>
+              </svg>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-2">
+            <h1 class="text-xl sm:text-2xl font-black tracking-tight text-white">
+              Business F&amp;M
+            </h1>
+            <span class="px-2 py-0.5 rounded-lg bg-white/10 border border-white/15 text-[11px] font-extrabold tracking-tight text-emerald-300 flex items-center">
+              F<span class="serif-brand-i text-sky-300 mx-[1px] text-xs">I</span>M
+            </span>
+          </div>
+        </div>
+
+        <!-- Botón discreto de Backup / Ajustes -->
+        <button onclick="switchTab('backup')" id="header-settings-btn" class="p-2.5 rounded-2xl bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white transition active:scale-95 shrink-0" title="Backup y Ajustes">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Navegación Superior en Tablet / Escritorio -->
+      <nav class="hidden md:grid grid-cols-5 gap-2 mt-4 bg-slate-800/90 p-1.5 rounded-2xl">
+        <button onclick="switchTab('home')" data-nav="home" class="nav-btn py-2 px-3 rounded-xl text-xs font-bold transition">🏠 Hoy</button>
+        <button onclick="switchTab('reports')" data-nav="reports" class="nav-btn py-2 px-3 rounded-xl text-xs font-bold transition">📊 Informes</button>
+        <button onclick="switchTab('register')" data-nav="register" class="nav-btn py-2 px-3 rounded-xl text-xs font-bold transition">➕ Registrar</button>
+        <button onclick="switchTab('directory')" data-nav="directory" class="nav-btn py-2 px-3 rounded-xl text-xs font-bold transition">👥 Clientes &amp; Staff</button>
+        <button onclick="switchTab('backup')" data-nav="backup" class="nav-btn py-2 px-3 rounded-xl text-xs font-bold transition">💾 Backup</button>
+      </nav>
+    </header>
+
+    <!-- =================================================================== -->
+    <!-- ÁREA PRINCIPAL DE CONTENIDO                                         -->
+    <!-- =================================================================== -->
+    <main class="flex-1 px-4 py-5 space-y-5 overflow-y-auto">
+
+      <!-- ================================================================= -->
+      <!-- PESTAÑA 1: PANTALLA PRINCIPAL ("HOY")                             -->
+      <!-- ================================================================= -->
+      <section id="tab-home" class="tab-content tab-fade space-y-5">
+
+        <!-- Selector Rápido de Fecha con Navegación Anterior / Hoy / Siguiente -->
+        <div class="bg-white p-3 rounded-2xl border border-slate-200/80 shadow-2xs flex items-center justify-between gap-2">
+          <button onclick="shiftHomeDate(-1)" class="p-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 active:scale-95 text-slate-700 font-bold text-xs transition" title="Día anterior">
+            ◀
+          </button>
+
+          <div class="flex items-center gap-2 flex-1 justify-center">
+            <input type="date" id="home-selected-date" onchange="renderHome()" class="bg-slate-100 border border-slate-200 rounded-xl px-3 py-2 text-xs sm:text-sm font-bold text-slate-800 focus:outline-none focus:border-slate-900">
+            <button onclick="setHomeDateToday()" id="btn-home-today" class="px-2.5 py-2 rounded-xl bg-slate-900 text-white text-[11px] font-bold hover:bg-slate-800 transition">
+              Hoy
+            </button>
+          </div>
+
+          <button onclick="shiftHomeDate(1)" class="p-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 active:scale-95 text-slate-700 font-bold text-xs transition" title="Día siguiente">
+            ▶
+          </button>
+        </div>
+
+        <!-- Tarjetas Principales de Resumen del Día -->
+        <div class="bg-gradient-to-br from-slate-900 via-slate-800 to-indigo-950 text-white p-5 rounded-3xl shadow-xl space-y-4">
+          <div class="flex items-start justify-between gap-3">
+            <div>
+              <span id="home-day-subtitle" class="text-[11px] font-bold uppercase tracking-wider text-emerald-300">Profit Neto / Saldo Original del Día</span>
+              <h2 id="home-net-today" class="text-3xl sm:text-4xl font-black tracking-tight mt-1 text-emerald-400">£0.00</h2>
+              <p class="text-[11px] text-slate-400 mt-1">Ingreso del Día menos Gastos del Día</p>
+            </div>
+            <div class="bg-white/10 p-3 rounded-2xl text-2xl shrink-0">💷</div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 border-t border-white/10">
+            <!-- Tarjeta Ingreso del Día con Cash y Transferencia -->
+            <div class="bg-emerald-500/10 border border-emerald-400/25 rounded-2xl p-3.5">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold text-emerald-300">▲ Ingreso del Día</span>
+                <span class="text-[10px] font-bold bg-emerald-400/20 text-emerald-200 px-2 py-0.5 rounded-md">Todos los Staff</span>
+              </div>
+              <p id="home-income-today" class="text-2xl font-extrabold text-white mt-1.5">£0.00</p>
+              <div class="mt-2.5 pt-2 border-t border-white/10 flex items-center justify-between text-xs">
+                <span class="text-amber-300 font-semibold">💵 Cash: <strong id="home-inc-cash">£0.00</strong></span>
+                <span class="text-sky-300 font-semibold">🏦 Transf.: <strong id="home-inc-transf">£0.00</strong></span>
+              </div>
+            </div>
+
+            <!-- Tarjeta Gastos del Día -->
+            <div class="bg-rose-500/10 border border-rose-400/25 rounded-2xl p-3.5">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold text-rose-300">▼ Gastos del Día</span>
+                <span id="home-exp-count-badge" class="text-[10px] font-bold bg-rose-400/20 text-rose-200 px-2 py-0.5 rounded-md">0 gastos</span>
+              </div>
+              <p id="home-expense-today" class="text-2xl font-extrabold text-rose-200 mt-1.5">£0.00</p>
+              <div class="mt-2.5 pt-2 border-t border-white/10 flex items-center justify-between text-xs">
+                <span class="text-amber-300 font-semibold">💵 Cash: <strong id="home-exp-cash">£0.00</strong></span>
+                <span class="text-sky-300 font-semibold">🏦 Transf.: <strong id="home-exp-transf">£0.00</strong></span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Botones de Acción Rápida -->
+        <div class="grid grid-cols-2 gap-3">
+          <button onclick="openRegisterWithMode('income')" class="flex items-center justify-center gap-2 py-3.5 px-4 rounded-2xl bg-emerald-600 hover:bg-emerald-700 active:scale-[0.98] text-white font-bold text-xs sm:text-sm shadow-md shadow-emerald-600/20 transition">
+            <span>＋ Registrar Ingreso</span>
+          </button>
+          <button onclick="openRegisterWithMode('expense')" class="flex items-center justify-center gap-2 py-3.5 px-4 rounded-2xl bg-rose-600 hover:bg-rose-700 active:scale-[0.98] text-white font-bold text-xs sm:text-sm shadow-md shadow-rose-600/20 transition">
+            <span>＋ Registrar Gasto</span>
+          </button>
+        </div>
+
+        <!-- Resumen Rápido del Ingreso del Día por cada Miembro del Staff -->
+        <div class="bg-white p-4 rounded-3xl border border-slate-200/80 shadow-2xs space-y-3">
+          <div class="flex items-center justify-between">
+            <div>
+              <h3 class="text-sm font-bold text-slate-800">Ingreso del Día por Staff</h3>
+              <p class="text-xs text-slate-500">Desglose individual en la fecha seleccionada</p>
+            </div>
+            <button onclick="switchTab('reports')" class="text-xs font-bold text-indigo-600 hover:underline">Ver informes →</button>
+          </div>
+          <div id="home-staff-summary" class="space-y-2"></div>
+        </div>
+
+        <!-- Listado de Movimientos del Día (Ingresos y Gastos con Editar / Eliminar) -->
+        <div class="bg-white p-4 rounded-3xl border border-slate-200/80 shadow-2xs space-y-3">
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm font-bold text-slate-800">Movimientos del Día</h3>
+            <span id="home-tx-count" class="text-xs font-semibold text-slate-400">0 registros</span>
+          </div>
+          <div id="home-transactions-list" class="divide-y divide-slate-100"></div>
+        </div>
+
+      </section>
+
+      <!-- ================================================================= -->
+      <!-- PESTAÑA 2: INFORMES DETALLADOS ("INFORMES")                       -->
+      <!-- ================================================================= -->
+      <section id="tab-reports" class="tab-content hidden tab-fade space-y-5">
+
+        <!-- Controles de Periodo y Filtro de Staff -->
+        <div class="bg-white p-4 rounded-3xl shadow-2xs border border-slate-200/80 space-y-4">
+          <div class="flex items-center justify-between flex-wrap gap-2">
+            <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Periodo del Informe</span>
+            <span id="report-period-badge" class="text-xs font-bold text-indigo-700 bg-indigo-50 px-3 py-1 rounded-full">Hoy</span>
+          </div>
+
+          <div class="flex gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
+            <button onclick="setReportPeriod('daily')" data-rperiod="daily" class="rperiod-btn shrink-0 px-3.5 py-2 rounded-xl text-xs font-bold transition">Diario</button>
+            <button onclick="setReportPeriod('weekly')" data-rperiod="weekly" class="rperiod-btn shrink-0 px-3.5 py-2 rounded-xl text-xs font-bold transition">Semanal</button>
+            <button onclick="setReportPeriod('monthly')" data-rperiod="monthly" class="rperiod-btn shrink-0 px-3.5 py-2 rounded-xl text-xs font-bold transition">Mensual</button>
+            <button onclick="setReportPeriod('yearly')" data-rperiod="yearly" class="rperiod-btn shrink-0 px-3.5 py-2 rounded-xl text-xs font-bold transition">Anual</button>
+            <button onclick="setReportPeriod('manual')" data-rperiod="manual" class="rperiod-btn shrink-0 px-3.5 py-2 rounded-xl text-xs font-bold transition">📅 Manual</button>
+          </div>
+
+          <!-- Rango Manual: Desde y Hasta -->
+          <div id="report-manual-range" class="hidden pt-2 border-t border-slate-100 grid grid-cols-2 gap-2.5">
+            <div>
+              <label class="block text-[11px] font-bold text-slate-500 mb-1">Desde:</label>
+              <input type="date" id="report-start-date" onchange="renderReports()" class="w-full text-xs font-semibold bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 focus:outline-none focus:border-slate-900">
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold text-slate-500 mb-1">Hasta:</label>
+              <input type="date" id="report-end-date" onchange="renderReports()" class="w-full text-xs font-semibold bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 focus:outline-none focus:border-slate-900">
+            </div>
+          </div>
+
+          <!-- Desplegable de Filtro de Staff -->
+          <div class="pt-2 border-t border-slate-100">
+            <label for="report-staff-select" class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-1.5">
+              Filtrar por Staff
+            </label>
+            <select id="report-staff-select" onchange="renderReports()" class="w-full bg-slate-50 border border-slate-200 rounded-2xl px-3.5 py-2.5 text-sm font-bold text-slate-800 focus:outline-none focus:border-indigo-600">
+              <option value="ALL">👥 Todos los trabajadores (Total General)</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- MODO A: TODOS LOS TRABAJADORES (TOTAL GENERAL + CIERRE + DESGLOSE STAFF) -->
+        <div id="report-all-mode" class="space-y-5">
+          <div class="bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 text-white p-5 rounded-3xl shadow-lg space-y-4">
+            <div class="flex items-start justify-between gap-3">
+              <div>
+                <p id="report-all-net-label" class="text-xs font-bold uppercase tracking-wider text-emerald-300">Profit Neto / Cierre del Periodo</p>
+                <h2 id="report-all-net" class="text-3xl font-black tracking-tight mt-1 text-emerald-400">£0.00</h2>
+                <p class="text-[11px] text-slate-400 mt-0.5">Ingresos Totales del periodo menos Gastos Totales del periodo</p>
+              </div>
+              <div class="bg-white/10 p-2.5 rounded-2xl text-xl">📈</div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 border-t border-white/10">
+              <div class="bg-white/5 rounded-2xl p-3.5 border border-white/10">
+                <span class="text-xs font-bold text-emerald-300">▲ Ingresos Totales</span>
+                <p id="report-all-inc" class="text-xl font-extrabold mt-1">£0.00</p>
+                <div class="mt-2 pt-2 border-t border-white/10 flex justify-between text-xs text-slate-300">
+                  <span>💵 Cash: <strong id="report-all-inc-cash" class="text-amber-300">£0.00</strong></span>
+                  <span>🏦 Transf.: <strong id="report-all-inc-transf" class="text-sky-300">£0.00</strong></span>
+                </div>
+              </div>
+
+              <div class="bg-white/5 rounded-2xl p-3.5 border border-white/10">
+                <span class="text-xs font-bold text-rose-300">▼ Gastos Totales</span>
+                <p id="report-all-exp" class="text-xl font-extrabold text-rose-200 mt-1">£0.00</p>
+                <div class="mt-2 pt-2 border-t border-white/10 flex justify-between text-xs text-slate-300">
+                  <span>💵 Cash: <strong id="report-all-exp-cash" class="text-amber-300">£0.00</strong></span>
+                  <span>🏦 Transf.: <strong id="report-all-exp-transf" class="text-sky-300">£0.00</strong></span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Desglose Interno Individual de cada Staff -->
+          <div class="bg-white p-4 rounded-3xl shadow-2xs border border-slate-200/80 space-y-3">
+            <div class="flex items-center justify-between">
+              <div>
+                <h3 class="text-sm font-bold text-slate-800">Desglose Interno por Staff</h3>
+                <p class="text-xs text-slate-500">Horas, Cash, Transferencia y total ingresado por cada miembro</p>
+              </div>
+              <span class="text-[11px] font-bold bg-indigo-50 text-indigo-700 px-2.5 py-1 rounded-xl">Individual</span>
+            </div>
+            <div id="report-staff-breakdown" class="space-y-2.5"></div>
+          </div>
+
+          <!-- Listado General de Movimientos del Periodo -->
+          <div class="bg-white p-4 rounded-3xl shadow-2xs border border-slate-200/80 space-y-3">
+            <div class="flex items-center justify-between gap-2 flex-wrap">
+              <h3 class="text-sm font-bold text-slate-800">Movimientos del Periodo</h3>
+              <div class="flex bg-slate-100 p-1 rounded-xl text-xs font-bold">
+                <button onclick="setReportTxFilter('all')" data-rtx="all" class="rtx-btn px-2.5 py-1 rounded-lg transition">Todos</button>
+                <button onclick="setReportTxFilter('income')" data-rtx="income" class="rtx-btn px-2.5 py-1 rounded-lg transition">Ingresos</button>
+                <button onclick="setReportTxFilter('expense')" data-rtx="expense" class="rtx-btn px-2.5 py-1 rounded-lg transition">Gastos</button>
+              </div>
+            </div>
+            <div id="report-all-transactions" class="divide-y divide-slate-100"></div>
+          </div>
+        </div>
+
+        <!-- MODO B: UN TRABAJADOR ESPECÍFICO SELECCIONADO -->
+        <div id="report-single-staff-mode" class="hidden space-y-5">
+          <div class="bg-gradient-to-br from-indigo-950 via-slate-900 to-slate-900 text-white p-5 rounded-3xl shadow-lg space-y-4">
+            <div class="flex items-start justify-between gap-3">
+              <div>
+                <span class="text-[11px] font-bold uppercase tracking-wider text-sky-300">Informe Individual de Staff</span>
+                <h2 id="single-staff-name" class="text-2xl font-black tracking-tight mt-0.5 text-white">Trabajador</h2>
+                <p id="single-staff-period-desc" class="text-xs text-slate-400 mt-0.5">Periodo seleccionado</p>
+              </div>
+              <button onclick="resetReportStaffFilter()" class="text-xs font-bold bg-white/10 hover:bg-white/20 px-3 py-1.5 rounded-xl text-slate-200 transition">
+                Ver Todos
+              </button>
+            </div>
+
+            <div class="grid grid-cols-2 gap-3 pt-2 border-t border-white/10">
+              <div class="bg-emerald-500/10 border border-emerald-400/25 rounded-2xl p-3.5">
+                <span class="text-xs font-bold text-emerald-300">Total Ingresado</span>
+                <p id="single-staff-total" class="text-2xl font-black text-emerald-400 mt-1">£0.00</p>
+              </div>
+              <div class="bg-white/5 border border-white/10 rounded-2xl p-3.5">
+                <span class="text-xs font-bold text-slate-300">Horas Totales</span>
+                <p id="single-staff-hours" class="text-2xl font-black text-white mt-1">0 hrs</p>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-3">
+              <div class="bg-amber-500/10 border border-amber-400/25 rounded-2xl p-3 flex items-center justify-between">
+                <span class="text-xs font-bold text-amber-300">💵 Cash</span>
+                <strong id="single-staff-cash" class="text-sm font-extrabold text-amber-200">£0.00</strong>
+              </div>
+              <div class="bg-sky-500/10 border border-sky-400/25 rounded-2xl p-3 flex items-center justify-between">
+                <span class="text-xs font-bold text-sky-300">🏦 Transferencia</span>
+                <strong id="single-staff-transf" class="text-sm font-extrabold text-sky-200">£0.00</strong>
+              </div>
+            </div>
+          </div>
+
+          <div class="bg-white p-4 rounded-3xl shadow-2xs border border-slate-200/80 space-y-3">
+            <div class="flex items-center justify-between">
+              <h3 class="text-sm font-bold text-slate-800">Servicios Realizados en este Rango</h3>
+              <span id="single-staff-services-count" class="text-xs font-semibold text-slate-400">0 servicios</span>
+            </div>
+            <div id="single-staff-services-list" class="divide-y divide-slate-100"></div>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- ================================================================= -->
+      <!-- PESTAÑA 3: REGISTRAR / EDITAR INGRESO O GASTO ("REGISTRAR")       -->
+      <!-- ================================================================= -->
+      <section id="tab-register" class="tab-content hidden tab-fade space-y-4">
+
+        <!-- Selector de Tipo: Ingreso o Gasto -->
+        <div class="grid grid-cols-2 gap-2 bg-slate-200/80 p-1.5 rounded-2xl">
+          <button onclick="setRegisterFormType('income')" id="btn-reg-income" class="py-2.5 px-4 rounded-xl text-sm font-bold transition shadow-2xs bg-emerald-600 text-white">
+            ＋ Ingreso
+          </button>
+          <button onclick="setRegisterFormType('expense')" id="btn-reg-expense" class="py-2.5 px-4 rounded-xl text-sm font-bold transition text-slate-600 hover:text-slate-900">
+            ＋ Gasto
+          </button>
+        </div>
+
+        <!-- FORMULARIO DE INGRESO (NUEVO Y EDICIÓN) -->
+        <form id="form-income" onsubmit="handleSaveIncome(event)" class="bg-white p-5 rounded-3xl shadow-2xs border border-slate-200/80 space-y-4">
+          <input type="hidden" id="inc-edit-id" value="" />
+
+          <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+            <div>
+              <h2 id="form-income-title" class="text-base font-bold text-slate-800">Registrar Ingreso</h2>
+              <p class="text-xs text-slate-500">Cliente, horas, precio/hora (£), método y staff</p>
+            </div>
+            <button type="button" id="btn-cancel-inc-edit" onclick="cancelEditForm('income')" class="hidden text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 px-3 py-1.5 rounded-xl">
+              Cancelar edición
+            </button>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1.5">Fecha</label>
+            <input type="date" id="inc-date" required class="w-full bg-slate-50 border border-slate-200 rounded-2xl px-4 py-3 text-sm font-semibold focus:outline-none focus:border-emerald-500 focus:bg-white">
+          </div>
+
+          <div>
+            <div class="flex justify-between items-center mb-1.5">
+              <label class="text-xs font-bold text-slate-700">Cliente</label>
+              <button type="button" onclick="toggleQuickNewClientBox()" class="text-xs font-bold text-indigo-600 hover:underline">
+                + Crear cliente rápido
+              </button>
+            </div>
+            <select id="inc-client" onchange="onIncomeClientChange()" required class="w-full bg-slate-50 border border-slate-200 rounded-2xl px-4 py-3 text-sm font-semibold focus:outline-none focus:border-emerald-500 focus:bg-white"></select>
+
+            <!-- Mini Caja para Crear Cliente Rápido sin salir del formulario -->
+            <div id="quick-client-box" class="hidden mt-2.5 p-3 rounded-2xl bg-indigo-50/80 border border-indigo-200 space-y-2.5">
+              <p class="text-[11px] font-bold text-indigo-900">Nuevo Cliente Rápido</p>
+              <div class="grid grid-cols-3 gap-2">
+                <input type="text" id="qc-name" placeholder="Nombre cliente" class="col-span-2 bg-white border border-indigo-200 rounded-xl px-3 py-2 text-xs font-semibold focus:outline-none">
+                <input type="number" id="qc-rate" step="0.01" min="0" placeholder="£/hora" class="bg-white border border-indigo-200 rounded-xl px-3 py-2 text-xs font-bold focus:outline-none">
+              </div>
+              <div class="flex justify-end gap-2">
+                <button type="button" onclick="toggleQuickNewClientBox(false)" class="px-3 py-1.5 rounded-xl text-xs font-bold text-slate-600 hover:bg-white">Cerrar</button>
+                <button type="button" onclick="saveQuickNewClient()" class="px-3.5 py-1.5 rounded-xl text-xs font-bold bg-indigo-600 text-white hover:bg-indigo-700">Guardar y seleccionar</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1.5">Horas trabajadas</label>
+              <input type="number" id="inc-hours" step="0.25" min="0.25" value="2" oninput="recalcIncomePreview()" required class="w-full bg-slate-50 border border-slate-200 rounded-2xl px-4 py-3 text-sm font-bold focus:outline-none focus:border-emerald-500 focus:bg-white">
+              <div class="flex gap-1 mt-1.5">
+                <button type="button" onclick="setQuickHours(1)" class="flex-1 py-1 bg-slate-100 hover:bg-slate-200 rounded-lg text-[11px] font-bold">1h</button>
+                <button type="button" onclick="setQuickHours(2)" class="flex-1 py-1 bg-slate-100 hover:bg-slate-200 rounded-lg text-[11px] font-bold">2h</button>
+                <button type="button" onclick="setQuickHours(3)" class="flex-1 py-1 bg-slate-100 hover:bg-slate-200 rounded-lg text-[11px] font-bold">3h</button>
+                <button type="button" onclick="setQuickHours(4)" class="flex-1 py-1 bg-slate-100 hover:bg-slate-200 rounded-lg text-[11px] font-bold">4h</button>
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1.5">Precio por hora (£)</label>
+              <div class="relative">
+                <span class="absolute left-3.5 top-3 text-slate-400 font-bold text-sm">£</span>
+                <input type="number" id="inc-rate" step="0.01" min="0" oninput="recalcIncomePreview()" required class="w-full bg-slate-50 border border-slate-200 rounded-2xl pl-8 pr-4 py-3 text-sm font-bold focus:outline-none focus:border-emerald-500 focus:bg-white">
+              </div>
+              <p class="text-[10px] text-slate-400 mt-1.5">Autocompletado (editable)</p>
+            </div>
+          </div>
+
+          <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-3.5 flex items-center justify-between">
+            <span class="text-xs font-extrabold text-emerald-800 uppercase tracking-wide">Total Ingreso:</span>
+            <span id="inc-total-preview" class="text-2xl font-black text-emerald-700">£0.00</span>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1.5">Forma de Pago</label>
+            <div class="grid grid-cols-2 gap-3">
+              <label class="cursor-pointer">
+                <input type="radio" name="inc-method" value="Cash" checked class="peer sr-only">
+                <div class="p-3 rounded-2xl border-2 border-slate-200 peer-checked:border-amber-500 peer-checked:bg-amber-50/80 flex items-center justify-center gap-2 font-bold text-sm text-slate-600 peer-checked:text-amber-900 transition">
+                  <span>💵</span>
+                  <span>Cash</span>
+                </div>
+              </label>
+              <label class="cursor-pointer">
+                <input type="radio" name="inc-method" value="Transferencia" class="peer sr-only">
+                <div class="p-3 rounded-2xl border-2 border-slate-200 peer-checked:border-sky-500 peer-checked:bg-sky-50/80 flex items-center justify-center gap-2 font-bold text-sm text-slate-600 peer-checked:text-sky-900 transition">
+                  <span>🏦</span>
+                  <span>Transferencia</span>
+                </div>
+              </label>
+            </div>
+          </div>
+
+          <div>
+            <div class="flex justify-between items-center mb-1.5">
+              <label class="text-xs font-bold text-slate-700">Staff que recibió el pago</label>
+              <button type="button" onclick="switchTab('directory', 'staff')" class="text-xs font-bold text-indigo-600 hover:underline">+ Nuevo staff</button>
+            </div>
+            <select id="inc-staff" required class="w-full bg-slate-50 border border-slate-200 rounded-2xl px-4 py-3 text-sm font-semibold focus:outline-none focus:border-emerald-500 focus:bg-white"></select>
+          </div>
+
+          <button type="submit" id="btn-submit-income" class="w-full py-3.5 bg-emerald-600 hover:bg-emerald-700 active:scale-[0.99] text-white font-bold rounded-2xl shadow-md shadow-emerald-600/20 transition text-sm">
+            Guardar Ingreso (£)
+          </button>
+        </form>
+
+        <!-- FORMULARIO DE GASTO (NUEVO Y EDICIÓN) -->
+        <form id="form-expense" onsubmit="handleSaveExpense(event)" class="hidden bg-white p-5 rounded-3xl shadow-2xs border border-slate-200/80 space-y-4">
+          <input type="hidden" id="exp-edit-id" value="" />
+
+          <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+            <div>
+              <h2 id="form-expense-title" class="text-base font-bold text-slate-800">Registrar Gasto</h2>
+              <p class="text-xs text-slate-500">Se descuenta automáticamente del profit neto</p>
+            </div>
+            <button type="button" id="btn-cancel-exp-edit" onclick="cancelEditForm('expense')" class="hidden text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 px-3 py-1.5 rounded-xl">
+              Cancelar edición
+            </button>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1.5">Fecha</label>
+            <input type="date" id="exp-date" required class="w-full bg-slate-50 border border-slate-200 rounded-2xl px-4 py-3 text-sm font-semibold focus:outline-none focus:border-rose-500 focus:bg-white">
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1.5">Concepto / Descripción</label>
+            <input type="text" id="exp-desc" placeholder="Ej. Insumos, transporte, alquiler, materiales..." required class="w-full bg-slate-50 border border-slate-200 rounded-2xl px-4 py-3 text-sm font-medium focus:outline-none focus:border-rose-500 focus:bg-white">
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1.5">Monto (£)</label>
+            <div class="relative">
+              <span class="absolute left-4 top-3 text-slate-400 font-bold text-sm">£</span>
+              <input type="number" id="exp-amount" step="0.01" min="0.01" placeholder="0.00" required class="w-full bg-slate-50 border border-slate-200 rounded-2xl pl-8 pr-4 py-3 text-sm font-bold focus:outline-none focus:border-rose-500 focus:bg-white">
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1.5">Forma de Pago</label>
+            <div class="grid grid-cols-2 gap-3">
+              <label class="cursor-pointer">
+                <input type="radio" name="exp-method" value="Cash" checked class="peer sr-only">
+                <div class="p-3 rounded-2xl border-2 border-slate-200 peer-checked:border-amber-500 peer-checked:bg-amber-50/80 flex items-center justify-center gap-2 font-bold text-sm text-slate-600 peer-checked:text-amber-900 transition">
+                  <span>💵</span>
+                  <span>Cash</span>
+                </div>
+              </label>
+              <label class="cursor-pointer">
+                <input type="radio" name="exp-method" value="Transferencia" class="peer sr-only">
+                <div class="p-3 rounded-2xl border-2 border-slate-200 peer-checked:border-sky-500 peer-checked:bg-sky-50/80 flex items-center justify-center gap-2 font-bold text-sm text-slate-600 peer-checked:text-sky-900 transition">
+                  <span>🏦</span>
+                  <span>Transferencia</span>
+                </div>
+              </label>
+            </div>
+          </div>
+
+          <button type="submit" id="btn-submit-expense" class="w-full py-3.5 bg-rose-600 hover:bg-rose-700 active:scale-[0.99] text-white font-bold rounded-2xl shadow-md shadow-rose-600/20 transition text-sm">
+            Guardar Gasto (£)
+          </button>
+        </form>
+
+      </section>
+
+      <!-- ================================================================= -->
+      <!-- PESTAÑA 4: GESTIÓN DE CLIENTES Y STAFF ("CLIENTES & STAFF")       -->
+      <!-- ================================================================= -->
+      <section id="tab-directory" class="tab-content hidden tab-fade space-y-4">
+
+        <div class="grid grid-cols-2 gap-2 bg-slate-200/80 p-1.5 rounded-2xl">
+          <button onclick="setDirectorySubTab('clients')" id="subtab-clients-btn" class="py-2.5 px-4 rounded-xl text-sm font-bold transition bg-slate-900 text-white shadow-2xs">
+            🏢 Clientes
+          </button>
+          <button onclick="setDirectorySubTab('staff')" id="subtab-staff-btn" class="py-2.5 px-4 rounded-xl text-sm font-bold transition text-slate-600 hover:text-slate-900">
+            🧑‍💼 Staff
+          </button>
+        </div>
+
+        <!-- SECCIÓN CLIENTES -->
+        <div id="dir-clients-section" class="space-y-4">
+          <form onsubmit="handleAddClient(event)" class="bg-white p-4 rounded-3xl shadow-2xs border border-slate-200/80 space-y-3">
+            <h3 class="text-sm font-bold text-slate-800">Agregar Nuevo Cliente</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+              <div class="sm:col-span-2">
+                <input type="text" id="new-client-name" placeholder="Nombre del cliente" required class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm font-medium focus:outline-none focus:border-slate-900">
+              </div>
+              <div class="relative">
+                <span class="absolute left-3 top-2.5 text-slate-400 font-bold text-sm">£</span>
+                <input type="number" id="new-client-rate" step="0.01" min="0" placeholder="Precio/h" required class="w-full bg-slate-50 border border-slate-200 rounded-xl pl-7 pr-3 py-2.5 text-sm font-bold focus:outline-none focus:border-slate-900">
+              </div>
+            </div>
+            <button type="submit" class="w-full py-2.5 bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold rounded-xl transition">
+              ＋ Guardar Cliente
+            </button>
+          </form>
+
+          <div class="bg-white p-4 rounded-3xl shadow-2xs border border-slate-200/80 space-y-2.5">
+            <div class="flex items-center justify-between">
+              <h3 class="text-sm font-bold text-slate-800">Clientes Registrados</h3>
+              <span class="text-[11px] text-slate-400">Edita nombre o precio/hora</span>
+            </div>
+            <div id="clients-list" class="divide-y divide-slate-100"></div>
+          </div>
+        </div>
+
+        <!-- SECCIÓN STAFF -->
+        <div id="dir-staff-section" class="hidden space-y-4">
+          <form onsubmit="handleAddStaff(event)" class="bg-white p-4 rounded-3xl shadow-2xs border border-slate-200/80 space-y-3">
+            <h3 class="text-sm font-bold text-slate-800">Agregar Integrante del Staff</h3>
+            <div class="flex gap-2">
+              <input type="text" id="new-staff-name" placeholder="Nombre del trabajador" required class="flex-1 bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm font-medium focus:outline-none focus:border-slate-900">
+              <button type="submit" class="px-5 py-2.5 bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold rounded-xl transition shrink-0">
+                ＋ Agregar
+              </button>
+            </div>
+          </form>
+
+          <div class="bg-white p-4 rounded-3xl shadow-2xs border border-slate-200/80 space-y-2.5">
+            <div class="flex items-center justify-between">
+              <h3 class="text-sm font-bold text-slate-800">Miembros del Staff</h3>
+              <span class="text-[11px] text-slate-400">Actualiza historial al editar</span>
+            </div>
+            <div id="staff-list" class="divide-y divide-slate-100"></div>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- ================================================================= -->
+      <!-- PESTAÑA 5: BACKUP MANUAL POR CORREO Y EXPORTACIÓN ("BACKUP")      -->
+      <!-- ================================================================= -->
+      <section id="tab-backup" class="tab-content hidden tab-fade space-y-4">
+
+        <!-- Tarjeta Principal: Enviar Backup a fers.rmg@gmail.com -->
+        <div class="bg-gradient-to-br from-indigo-950 via-slate-900 to-slate-900 text-white p-5 rounded-3xl shadow-lg space-y-4">
+          <div class="flex items-start justify-between gap-3">
+            <div>
+              <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-300">Respaldo Manual</span>
+              <h2 class="text-lg font-extrabold mt-0.5">Enviar Backup a fers.rmg@gmail.com</h2>
+              <p class="text-xs text-slate-300 mt-1">
+                Descarga el archivo <code class="text-emerald-300">Business_FM_Backup_YYYY-MM-DD.json</code> y abre tu correo dirigido a <strong class="text-white">fers.rmg@gmail.com</strong> con el resumen completo listo para enviar.
+              </p>
+            </div>
+            <span class="text-2xl">📧</span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <button onclick="sendBackupToEmail()" class="py-3.5 px-4 rounded-2xl bg-emerald-500 hover:bg-emerald-600 active:scale-[0.99] text-slate-950 font-extrabold text-xs sm:text-sm shadow-md transition flex items-center justify-center gap-2">
+              <span>✉️ Enviar Backup a fers.rmg@gmail.com</span>
+            </button>
+            <button onclick="copySummaryToClipboard()" class="py-3.5 px-4 rounded-2xl bg-white/10 hover:bg-white/15 border border-white/15 text-white font-bold text-xs sm:text-sm transition flex items-center justify-center gap-2">
+              <span>📋 Copiar resumen al portapapeles</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Exportación CSV y Restauración JSON -->
+        <div class="bg-white p-5 rounded-3xl shadow-2xs border border-slate-200/80 space-y-3">
+          <h3 class="text-sm font-bold text-slate-800">Exportar y Restaurar Datos</h3>
+
+          <button onclick="exportCurrentReportCSV()" class="w-full flex items-center justify-between p-4 rounded-2xl bg-emerald-50 hover:bg-emerald-100/80 border border-emerald-200 text-emerald-900 transition">
+            <div class="text-left">
+              <p class="text-sm font-bold">📊 Exportar Reporte Actual a CSV (Excel)</p>
+              <p class="text-xs text-emerald-700">Descarga los movimientos filtrados del informe en £</p>
+            </div>
+            <span class="text-lg">➔</span>
+          </button>
+
+          <button onclick="downloadJSONBackup()" class="w-full flex items-center justify-between p-4 rounded-2xl bg-indigo-50 hover:bg-indigo-100/80 border border-indigo-200 text-indigo-900 transition">
+            <div class="text-left">
+              <p class="text-sm font-bold">💾 Descargar Copia JSON Completa</p>
+              <p class="text-xs text-indigo-700">Guarda toda la base de datos en tu dispositivo</p>
+            </div>
+            <span class="text-lg">➔</span>
+          </button>
+
+          <label class="w-full flex items-center justify-between p-4 rounded-2xl bg-slate-50 hover:bg-slate-100 border border-slate-200 text-slate-800 transition cursor-pointer">
+            <div class="text-left">
+              <p class="text-sm font-bold">📂 Restaurar / Importar Backup (.JSON)</p>
+              <p class="text-xs text-slate-500">Carga un respaldo previo de Business F&amp;M</p>
+            </div>
+            <span class="text-lg">➔</span>
+            <input type="file" accept=".json" onchange="importBackupJSON(event)" class="hidden">
+          </label>
+        </div>
+
+        <!-- Reinicio de Base de Datos / Limpiar Datos de Ejemplo -->
+        <div class="bg-white p-5 rounded-3xl shadow-2xs border border-rose-200/80 space-y-3">
+          <h3 class="text-sm font-bold text-rose-700">Reiniciar Base de Datos</h3>
+          <p class="text-xs text-slate-500">
+            Si deseas borrar los datos de ejemplo precargados y empezar desde cero en blanco, pulsa el botón inferior (se pedirá confirmación interna).
+          </p>
+          <button onclick="openResetConfirmModal()" class="w-full py-3 px-4 rounded-2xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-bold transition">
+            🧹 Limpiar datos de ejemplo / Empezar en cero
+          </button>
+        </div>
+
+      </section>
+
+    </main>
+
+    <!-- =================================================================== -->
+    <!-- BARRA DE NAVEGACIÓN INFERIOR EN MÓVIL                               -->
+    <!-- =================================================================== -->
+    <nav class="md:hidden fixed bottom-0 left-0 right-0 bg-white/95 backdrop-blur-md border-t border-slate-200 px-2 py-2 flex justify-around items-center z-40 shadow-[0_-4px_20px_rgba(0,0,0,0.06)]">
+      <button onclick="switchTab('home')" data-nav="home" class="nav-btn-mobile flex flex-col items-center gap-1 py-1 px-2 rounded-xl text-[11px] font-bold transition">
+        <span>🏠</span>
+        <span>Hoy</span>
+      </button>
+
+      <button onclick="switchTab('reports')" data-nav="reports" class="nav-btn-mobile flex flex-col items-center gap-1 py-1 px-2 rounded-xl text-[11px] font-bold transition">
+        <span>📊</span>
+        <span>Informes</span>
+      </button>
+
+      <button onclick="openRegisterWithMode('income')" data-nav="register" class="nav-btn-mobile flex flex-col items-center gap-1 py-1 px-2 rounded-xl text-[11px] font-bold transition">
+        <div class="bg-emerald-600 text-white p-2 rounded-2xl -mt-5 shadow-lg shadow-emerald-600/30 border-4 border-white text-sm leading-none">
+          ＋
+        </div>
+        <span>Registrar</span>
+      </button>
+
+      <button onclick="switchTab('directory')" data-nav="directory" class="nav-btn-mobile flex flex-col items-center gap-1 py-1 px-2 rounded-xl text-[11px] font-bold transition">
+        <span>👥</span>
+        <span>Clientes/Staff</span>
+      </button>
+
+      <button onclick="switchTab('backup')" data-nav="backup" class="nav-btn-mobile flex flex-col items-center gap-1 py-1 px-2 rounded-xl text-[11px] font-bold transition">
+        <span>💾</span>
+        <span>Backup</span>
+      </button>
+    </nav>
+
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL DE EDICIÓN DE CLIENTES Y STAFF                                  -->
+  <!-- ===================================================================== -->
+  <div id="directory-edit-modal" class="hidden fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 flex items-center justify-center p-4">
+    <div class="bg-white w-full max-w-md rounded-3xl p-5 shadow-2xl space-y-4 tab-fade">
+      <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+        <h3 id="dir-modal-title" class="text-base font-bold text-slate-800">Editar</h3>
+        <button onclick="closeDirectoryModal()" class="p-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-500 text-xs font-bold">✕</button>
+      </div>
+      <form onsubmit="handleDirectoryModalSubmit(event)" class="space-y-3.5">
+        <div id="dir-modal-fields" class="space-y-3"></div>
+        <div class="flex gap-2 pt-2">
+          <button type="button" onclick="closeDirectoryModal()" class="flex-1 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition">Cancelar</button>
+          <button type="submit" class="flex-1 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold transition">Guardar Cambios</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL DE CONFIRMACIÓN PERSONALIZADO (SIN USAR alert() NI confirm())   -->
+  <!-- ===================================================================== -->
+  <div id="confirm-modal" class="hidden fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 flex items-center justify-center p-4">
+    <div class="bg-white w-full max-w-sm rounded-3xl p-5 shadow-2xl space-y-4 tab-fade">
+      <div class="space-y-1.5">
+        <h3 id="confirm-modal-title" class="text-base font-bold text-slate-900">Confirmar acción</h3>
+        <p id="confirm-modal-desc" class="text-xs text-slate-600">¿Deseas continuar?</p>
+      </div>
+      <div class="flex gap-2 pt-1">
+        <button type="button" onclick="closeConfirmModal()" class="flex-1 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition">Cancelar</button>
+        <button type="button" id="confirm-modal-ok-btn" class="flex-1 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold transition">Confirmar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- NOTIFICACIÓN TOAST -->
+  <div id="toast" class="fixed top-5 left-1/2 -translate-x-1/2 bg-slate-900 text-white px-4 py-2.5 rounded-2xl shadow-xl text-xs font-bold flex items-center gap-2 z-50 transition-all duration-300 opacity-0 pointer-events-none translate-y-[-10px]">
+    <span id="toast-icon">✅</span>
+    <span id="toast-msg">Guardado</span>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. MANIFEST PWA DINÁMICO PARA INSTALACIÓN EN ANDROID / IOS
+    // =========================================================================
+    (function setupPWAManifest() {
+      try {
+        const iconSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192"><rect width="192" height="192" rx="42" fill="#0f172a"/><text x="50%" y="56%" dominant-baseline="middle" text-anchor="middle" fill="#34d399" font-family="sans-serif" font-weight="900" font-size="68">FIM</text></svg>`;
+        const iconUrl = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(iconSvg);
+        const manifest = {
+          name: 'Business F&M',
+          short_name: 'Business F&M',
+          description: 'Gestión de clientes, staff, ingresos y gastos en GBP (£)',
+          start_url: '.',
+          display: 'standalone',
+          background_color: '#0f172a',
+          theme_color: '#0f172a',
+          icons: [
+            { src: iconUrl, sizes: '192x192', type: 'image/svg+xml' },
+            { src: iconUrl, sizes: '512x512', type: 'image/svg+xml' }
+          ]
+        };
+        const blob = new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' });
+        const manifestLink = document.getElementById('pwa-manifest');
+        if (manifestLink) manifestLink.href = URL.createObjectURL(blob);
+      } catch (e) {
+        console.warn('Manifest inline no soportado en este contexto:', e);
+      }
+    })();
+
+    // =========================================================================
+    // 2. PERSISTENCIA EN LOCALSTORAGE Y UTILIDADES DE FECHA / MONEDA (£)
+    // =========================================================================
+    const STORAGE_KEY = 'business_fm_fim_gbp_db_final_v1';
+    const BACKUP_EMAIL = 'fers.rmg@gmail.com';
+
+    function getTodayISO() {
+      const d = new Date();
+      const offset = d.getTimezoneOffset();
+      return new Date(d.getTime() - offset * 60000).toISOString().split('T')[0];
+    }
+
+    function getRelativeDateISO(daysDiff) {
+      const d = new Date();
+      d.setDate(d.getDate() + daysDiff);
+      const offset = d.getTimezoneOffset();
+      return new Date(d.getTime() - offset * 60000).toISOString().split('T')[0];
+    }
+
+    function toLocalISO(dateObj) {
+      const offset = dateObj.getTimezoneOffset();
+      return new Date(dateObj.getTime() - offset * 60000).toISOString().split('T')[0];
+    }
+
+    function formatGBP(amount) {
+      const num = Number(amount) || 0;
+      const sign = num < 0 ? '-' : '';
+      return sign + '£' + Math.abs(num).toLocaleString('en-GB', {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+      });
+    }
+
+    function formatShortDate(isoStr) {
+      if (!isoStr) return '';
+      const [y, m, d] = isoStr.split('-');
+      return `${d}/${m}/${y}`;
+    }
+
+    function escapeHTML(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    function getSeedDemoData() {
+      const today = getTodayISO();
+      const yesterday = getRelativeDateISO(-1);
+      const twoDaysAgo = getRelativeDateISO(-2);
+
+      return {
+        clients: [
+          { id: 'cli_1', name: 'Kensington Suites', rate: 30.00 },
+          { id: 'cli_2', name: 'Victoria Office Hub', rate: 35.00 },
+          { id: 'cli_3', name: 'Chelsea Studio', rate: 25.00 }
+        ],
+        staff: [
+          { id: 'stf_1', name: 'Carlos Mendoza' },
+          { id: 'stf_2', name: 'Laura Gómez' },
+          { id: 'stf_3', name: 'Sofía Ruiz' }
+        ],
+        incomes: [
+          { id: 'inc_1', date: today, clientId: 'cli_1', clientName: 'Kensington Suites', hours: 3, rate: 30.00, total: 90.00, method: 'Cash', staffId: 'stf_1', staffName: 'Carlos Mendoza' },
+          { id: 'inc_2', date: today, clientId: 'cli_2', clientName: 'Victoria Office Hub', hours: 2, rate: 35.00, total: 70.00, method: 'Transferencia', staffId: 'stf_2', staffName: 'Laura Gómez' },
+          { id: 'inc_3', date: today, clientId: 'cli_3', clientName: 'Chelsea Studio', hours: 2.5, rate: 25.00, total: 62.50, method: 'Cash', staffId: 'stf_3', staffName: 'Sofía Ruiz' },
+          { id: 'inc_4', date: yesterday, clientId: 'cli_2', clientName: 'Victoria Office Hub', hours: 4, rate: 35.00, total: 140.00, method: 'Transferencia', staffId: 'stf_1', staffName: 'Carlos Mendoza' },
+          { id: 'inc_5', date: twoDaysAgo, clientId: 'cli_1', clientName: 'Kensington Suites', hours: 3, rate: 30.00, total: 90.00, method: 'Cash', staffId: 'stf_2', staffName: 'Laura Gómez' }
+        ],
+        expenses: [
+          { id: 'exp_1', date: today, description: 'Insumos y suministros del día', amount: 22.50, method: 'Cash' },
+          { id: 'exp_2', date: yesterday, description: 'Transporte y materiales', amount: 28.00, method: 'Transferencia' }
+        ]
+      };
+    }
+
+    function loadDB() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          return {
+            clients: Array.isArray(parsed.clients) ? parsed.clients : [],
+            staff: Array.isArray(parsed.staff) ? parsed.staff : [],
+            incomes: Array.isArray(parsed.incomes) ? parsed.incomes : [],
+            expenses: Array.isArray(parsed.expenses) ? parsed.expenses : []
+          };
+        }
+      } catch (e) {
+        console.error('Error cargando localStorage:', e);
+      }
+      const initial = getSeedDemoData();
+      saveDB(initial);
+      return initial;
+    }
+
+    let db = loadDB();
+    let reportPeriod = 'daily';
+    let reportTxFilter = 'all';
+    let dirModalState = null;
+
+    function saveDB(target = db) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(target));
+      } catch (e) {
+        console.error('Error guardando localStorage:', e);
+        showToast('Error al guardar en almacenamiento local', '⚠️');
+      }
+    }
+
+    function resolveClientName(inc) {
+      const found = db.clients.find(c => c.id === inc.clientId);
+      return found ? found.name : (inc.clientName || 'Cliente');
+    }
+
+    function resolveStaffName(inc) {
+      const found = db.staff.find(s => s.id === inc.staffId);
+      return found ? found.name : (inc.staffName || 'Sin asignar');
+    }
+
+    // =========================================================================
+    // 3. NOTIFICACIONES TOAST Y NAVEGACIÓN
+    // =========================================================================
+    let toastTimer = null;
+    function showToast(msg, icon = '✅') {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-msg').textContent = msg;
+      document.getElementById('toast-icon').textContent = icon;
+      toast.classList.remove('opacity-0', 'translate-y-[-10px]');
+      toast.classList.add('opacity-100', 'translate-y-0');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-[-10px]');
+        toast.classList.remove('opacity-100', 'translate-y-0');
+      }, 2800);
+    }
+
+    function switchTab(tabName, subTab = null) {
+      document.querySelectorAll('.tab-content').forEach(sec => sec.classList.add('hidden'));
+      document.getElementById(`tab-${tabName}`).classList.remove('hidden');
+
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        if (btn.dataset.nav === tabName) {
+          btn.classList.add('bg-white', 'text-slate-900', 'shadow-2xs');
+          btn.classList.remove('text-slate-300', 'hover:text-white');
+        } else {
+          btn.classList.remove('bg-white', 'text-slate-900', 'shadow-2xs');
+          btn.classList.add('text-slate-300', 'hover:text-white');
+        }
+      });
+
+      document.querySelectorAll('.nav-btn-mobile').forEach(btn => {
+        if (btn.dataset.nav === tabName) {
+          btn.classList.add('text-slate-950');
+          btn.classList.remove('text-slate-400');
+        } else {
+          btn.classList.remove('text-slate-950');
+          btn.classList.add('text-slate-400');
+        }
+      });
+
+      if (tabName === 'home') renderHome();
+      if (tabName === 'reports') {
+        populateReportStaffDropdown();
+        renderReports();
+      }
+      if (tabName === 'register') prepareRegisterTab();
+      if (tabName === 'directory') {
+        renderDirectory();
+        if (subTab) setDirectorySubTab(subTab);
+      }
+    }
+
+    function openRegisterWithMode(mode) {
+      const homeDate = document.getElementById('home-selected-date').value || getTodayISO();
+      cancelEditForm('income', false);
+      cancelEditForm('expense', false);
+      document.getElementById('inc-date').value = homeDate;
+      document.getElementById('exp-date').value = homeDate;
+      switchTab('register');
+      setRegisterFormType(mode);
+    }
+
+    // =========================================================================
+    // 4. PANTALLA PRINCIPAL ("HOY")
+    // =========================================================================
+    function shiftHomeDate(days) {
+      const input = document.getElementById('home-selected-date');
+      const current = input.value || getTodayISO();
+      const [y, m, d] = current.split('-').map(Number);
+      const dt = new Date(y, m - 1, d + days);
+      input.value = toLocalISO(dt);
+      renderHome();
+    }
+
+    function setHomeDateToday() {
+      document.getElementById('home-selected-date').value = getTodayISO();
+      renderHome();
+    }
+
+    function renderHome() {
+      const dateInput = document.getElementById('home-selected-date');
+      if (!dateInput.value) dateInput.value = getTodayISO();
+      const selectedDate = dateInput.value;
+      const isToday = selectedDate === getTodayISO();
+
+      document.getElementById('home-day-subtitle').textContent = isToday
+        ? `Profit Neto / Saldo Original de Hoy (${formatShortDate(selectedDate)})`
+        : `Profit Neto / Saldo Original del ${formatShortDate(selectedDate)}`;
+
+      const dayIncomes = db.incomes.filter(i => i.date === selectedDate);
+      const dayExpenses = db.expenses.filter(e => e.date === selectedDate);
+
+      let incTotal = 0, incCash = 0, incTransf = 0;
+      dayIncomes.forEach(i => {
+        const val = Number(i.total) || 0;
+        incTotal += val;
+        if (i.method === 'Cash') incCash += val;
+        else incTransf += val;
+      });
+
+      let expTotal = 0, expCash = 0, expTransf = 0;
+      dayExpenses.forEach(e => {
+        const val = Number(e.amount) || 0;
+        expTotal += val;
+        if (e.method === 'Cash') expCash += val;
+        else expTransf += val;
+      });
+
+      const netDay = incTotal - expTotal;
+
+      document.getElementById('home-income-today').textContent = formatGBP(incTotal);
+      document.getElementById('home-inc-cash').textContent = formatGBP(incCash);
+      document.getElementById('home-inc-transf').textContent = formatGBP(incTransf);
+
+      document.getElementById('home-expense-today').textContent = formatGBP(expTotal);
+      document.getElementById('home-exp-cash').textContent = formatGBP(expCash);
+      document.getElementById('home-exp-transf').textContent = formatGBP(expTransf);
+      document.getElementById('home-exp-count-badge').textContent = `${dayExpenses.length} ${dayExpenses.length === 1 ? 'gasto' : 'gastos'}`;
+
+      const netEl = document.getElementById('home-net-today');
+      netEl.textContent = formatGBP(netDay);
+      netEl.classList.toggle('text-emerald-400', netDay >= 0);
+      netEl.classList.toggle('text-rose-400', netDay < 0);
+
+      // Resumen rápido del ingreso del día por cada miembro del Staff
+      const staffSummaryEl = document.getElementById('home-staff-summary');
+      if (db.staff.length === 0) {
+        staffSummaryEl.innerHTML = `<p class="text-xs text-slate-400 text-center py-3">No hay integrantes en Staff todavía.</p>`;
+      } else {
+        const rows = db.staff.map(member => {
+          const items = dayIncomes.filter(i => i.staffId === member.id);
+          const sum = items.reduce((acc, cur) => acc + (Number(cur.total) || 0), 0);
+          const hrs = items.reduce((acc, cur) => acc + (Number(cur.hours) || 0), 0);
+          return { member, sum, hrs };
+        }).sort((a, b) => b.sum - a.sum);
+
+        staffSummaryEl.innerHTML = rows.map(r => `
+          <div class="flex items-center justify-between p-3 rounded-2xl bg-slate-50 border border-slate-200/70">
+            <div class="flex items-center gap-2.5">
+              <div class="w-8 h-8 rounded-full bg-slate-900 text-white text-xs font-extrabold flex items-center justify-center">
+                ${escapeHTML(r.member.name.charAt(0).toUpperCase())}
+              </div>
+              <div>
+                <p class="text-xs font-bold text-slate-800">${escapeHTML(r.member.name)}</p>
+                <p class="text-[11px] text-slate-500">${r.hrs} hrs trabajadas</p>
+              </div>
+            </div>
+            <span class="text-sm font-black ${r.sum > 0 ? 'text-emerald-600' : 'text-slate-400'}">${formatGBP(r.sum)}</span>
+          </div>
+        `).join('');
+      }
+
+      // Listado de movimientos del día
+      renderMovementRows('home-transactions-list', 'home-tx-count', dayIncomes, dayExpenses);
+    }
+
+    // =========================================================================
+    // 5. INFORMES DETALLADOS ("INFORMES")
+    // =========================================================================
+    function setReportPeriod(period) {
+      reportPeriod = period;
+      document.querySelectorAll('.rperiod-btn').forEach(btn => {
+        if (btn.dataset.rperiod === period) {
+          btn.classList.add('bg-slate-900', 'text-white', 'shadow-2xs');
+          btn.classList.remove('bg-slate-100', 'text-slate-600', 'hover:bg-slate-200');
+        } else {
+          btn.classList.remove('bg-slate-900', 'text-white', 'shadow-2xs');
+          btn.classList.add('bg-slate-100', 'text-slate-600', 'hover:bg-slate-200');
+        }
+      });
+
+      const manualBox = document.getElementById('report-manual-range');
+      if (period === 'manual') {
+        manualBox.classList.remove('hidden');
+        const startEl = document.getElementById('report-start-date');
+        const endEl = document.getElementById('report-end-date');
+        if (!startEl.value) startEl.value = getRelativeDateISO(-6);
+        if (!endEl.value) endEl.value = getTodayISO();
+      } else {
+        manualBox.classList.add('hidden');
+      }
+
+      renderReports();
+    }
+
+    function getReportDateRange() {
+      const todayStr = getTodayISO();
+      const now = new Date();
+
+      if (reportPeriod === 'daily') {
+        return { start: todayStr, end: todayStr, label: `Diario (${formatShortDate(todayStr)})` };
+      }
+      if (reportPeriod === 'weekly') {
+        const day = now.getDay();
+        const diffToMonday = day === 0 ? -6 : 1 - day;
+        const monday = new Date(now);
+        monday.setDate(now.getDate() + diffToMonday);
+        const sunday = new Date(monday);
+        sunday.setDate(monday.getDate() + 6);
+        const start = toLocalISO(monday);
+        const end = toLocalISO(sunday);
+        return { start, end, label: `Semanal (${formatShortDate(start)} - ${formatShortDate(end)})` };
+      }
+      if (reportPeriod === 'monthly') {
+        const start = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-01`;
+        const end = toLocalISO(new Date(now.getFullYear(), now.getMonth() + 1, 0));
+        const months = ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre'];
+        return { start, end, label: `${months[now.getMonth()]} ${now.getFullYear()}` };
+      }
+      if (reportPeriod === 'yearly') {
+        const y = now.getFullYear();
+        return { start: `${y}-01-01`, end: `${y}-12-31`, label: `Anual (${y})` };
+      }
+
+      const start = document.getElementById('report-start-date').value || todayStr;
+      const end = document.getElementById('report-end-date').value || todayStr;
+      return { start, end, label: `Manual: ${formatShortDate(start)} al ${formatShortDate(end)}` };
+    }
+
+    function populateReportStaffDropdown() {
+      const select = document.getElementById('report-staff-select');
+      const prev = select.value || 'ALL';
+      select.innerHTML = `<option value="ALL">👥 Todos los trabajadores (Total General)</option>` +
+        db.staff.map(s => `<option value="${s.id}">👤 ${escapeHTML(s.name)}</option>`).join('');
+      if ([...select.options].some(o => o.value === prev)) {
+        select.value = prev;
+      } else {
+        select.value = 'ALL';
+      }
+    }
+
+    function resetReportStaffFilter() {
+      document.getElementById('report-staff-select').value = 'ALL';
+      renderReports();
+    }
+
+    function setReportTxFilter(filter) {
+      reportTxFilter = filter;
+      document.querySelectorAll('.rtx-btn').forEach(btn => {
+        if (btn.dataset.rtx === filter) {
+          btn.classList.add('bg-white', 'text-slate-900', 'shadow-2xs');
+          btn.classList.remove('text-slate-500');
+        } else {
+          btn.classList.remove('bg-white', 'text-slate-900', 'shadow-2xs');
+          btn.classList.add('text-slate-500');
+        }
+      });
+      renderReports();
+    }
+
+    function renderReports() {
+      const { start, end, label } = getReportDateRange();
+      document.getElementById('report-period-badge').textContent = label;
+
+      const selectedStaff = document.getElementById('report-staff-select').value || 'ALL';
+      const periodIncomesAll = db.incomes.filter(i => i.date >= start && i.date <= end);
+      const periodExpenses = db.expenses.filter(e => e.date >= start && e.date <= end);
+
+      const allModeEl = document.getElementById('report-all-mode');
+      const singleModeEl = document.getElementById('report-single-staff-mode');
+
+      if (selectedStaff === 'ALL') {
+        allModeEl.classList.remove('hidden');
+        singleModeEl.classList.add('hidden');
+
+        let incTotal = 0, incCash = 0, incTransf = 0;
+        periodIncomesAll.forEach(i => {
+          const val = Number(i.total) || 0;
+          incTotal += val;
+          if (i.method === 'Cash') incCash += val;
+          else incTransf += val;
+        });
+
+        let expTotal = 0, expCash = 0, expTransf = 0;
+        periodExpenses.forEach(e => {
+          const val = Number(e.amount) || 0;
+          expTotal += val;
+          if (e.method === 'Cash') expCash += val;
+          else expTransf += val;
+        });
+
+        const net = incTotal - expTotal;
+        document.getElementById('report-all-net-label').textContent = `Profit Neto / Cierre (${label})`;
+        const netEl = document.getElementById('report-all-net');
+        netEl.textContent = formatGBP(net);
+        netEl.classList.toggle('text-emerald-400', net >= 0);
+        netEl.classList.toggle('text-rose-400', net < 0);
+
+        document.getElementById('report-all-inc').textContent = formatGBP(incTotal);
+        document.getElementById('report-all-inc-cash').textContent = formatGBP(incCash);
+        document.getElementById('report-all-inc-transf').textContent = formatGBP(incTransf);
+
+        document.getElementById('report-all-exp').textContent = formatGBP(expTotal);
+        document.getElementById('report-all-exp-cash').textContent = formatGBP(expCash);
+        document.getElementById('report-all-exp-transf').textContent = formatGBP(expTransf);
+
+        // Desglose interno individual por cada miembro del Staff
+        const breakdownEl = document.getElementById('report-staff-breakdown');
+        if (db.staff.length === 0) {
+          breakdownEl.innerHTML = `<p class="text-xs text-slate-400 text-center py-4">No hay miembros de Staff registrados.</p>`;
+        } else {
+          const staffRows = db.staff.map(member => {
+            const items = periodIncomesAll.filter(i => i.staffId === member.id);
+            let total = 0, cash = 0, transf = 0, hours = 0;
+            items.forEach(i => {
+              const v = Number(i.total) || 0;
+              total += v;
+              hours += Number(i.hours) || 0;
+              if (i.method === 'Cash') cash += v;
+              else transf += v;
+            });
+            const pct = incTotal > 0 ? Math.round((total / incTotal) * 100) : 0;
+            return { member, total, cash, transf, hours, pct };
+          }).sort((a, b) => b.total - a.total);
+
+          breakdownEl.innerHTML = staffRows.map(st => `
+            <div onclick="document.getElementById('report-staff-select').value='${st.member.id}'; renderReports();" class="cursor-pointer p-3.5 rounded-2xl bg-slate-50 hover:bg-indigo-50/60 border border-slate-200/80 hover:border-indigo-300 transition">
+              <div class="flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2.5">
+                  <div class="w-9 h-9 rounded-xl bg-slate-900 text-white text-xs font-extrabold flex items-center justify-center">
+                    ${escapeHTML(st.member.name.charAt(0).toUpperCase())}
+                  </div>
+                  <div>
+                    <p class="text-sm font-bold text-slate-800">${escapeHTML(st.member.name)}</p>
+                    <p class="text-[11px] text-slate-500">${st.hours} hrs • ${st.pct}% del total</p>
+                  </div>
+                </div>
+                <div class="text-right">
+                  <p class="text-base font-black text-emerald-600">${formatGBP(st.total)}</p>
+                  <span class="text-[10px] font-bold text-indigo-600">Ver detalle →</span>
+                </div>
+              </div>
+              <div class="w-full h-1.5 bg-slate-200 rounded-full overflow-hidden mt-2.5">
+                <div class="h-full bg-emerald-500 rounded-full" style="width: ${st.pct}%"></div>
+              </div>
+              <div class="flex items-center justify-between mt-2 text-[11px] font-bold">
+                <span class="text-amber-800 bg-amber-100/80 px-2 py-0.5 rounded-lg">💵 Cash: ${formatGBP(st.cash)}</span>
+                <span class="text-sky-800 bg-sky-100/80 px-2 py-0.5 rounded-lg">🏦 Transf.: ${formatGBP(st.transf)}</span>
+              </div>
+            </div>
+          `).join('');
+        }
+
+        const shownIncomes = (reportTxFilter === 'all' || reportTxFilter === 'income') ? periodIncomesAll : [];
+        const shownExpenses = (reportTxFilter === 'all' || reportTxFilter === 'expense') ? periodExpenses : [];
+        renderMovementRows('report-all-transactions', null, shownIncomes, shownExpenses);
+
+      } else {
+        // MODO TRABAJADOR ESPECÍFICO
+        allModeEl.classList.add('hidden');
+        singleModeEl.classList.remove('hidden');
+
+        const staffMember = db.staff.find(s => s.id === selectedStaff);
+        const staffIncomes = periodIncomesAll.filter(i => i.staffId === selectedStaff);
+
+        let total = 0, cash = 0, transf = 0, hours = 0;
+        staffIncomes.forEach(i => {
+          const val = Number(i.total) || 0;
+          total += val;
+          hours += Number(i.hours) || 0;
+          if (i.method === 'Cash') cash += val;
+          else transf += val;
+        });
+
+        document.getElementById('single-staff-name').textContent = staffMember ? staffMember.name : 'Trabajador';
+        document.getElementById('single-staff-period-desc').textContent = label;
+        document.getElementById('single-staff-total').textContent = formatGBP(total);
+        document.getElementById('single-staff-hours').textContent = `${hours} hrs`;
+        document.getElementById('single-staff-cash').textContent = formatGBP(cash);
+        document.getElementById('single-staff-transf').textContent = formatGBP(transf);
+
+        renderMovementRows('single-staff-services-list', 'single-staff-services-count', staffIncomes, []);
+      }
+    }
+
+    // =========================================================================
+    // 6. LISTADO COMPARTIDO DE MOVIMIENTOS CON EDITAR / ELIMINAR
+    // =========================================================================
+    function renderMovementRows(containerId, countId, incomesArr, expensesArr) {
+      const container = document.getElementById(containerId);
+      const list = [];
+
+      incomesArr.forEach(inc => {
+        list.push({
+          kind: 'income',
+          id: inc.id,
+          date: inc.date,
+          title: resolveClientName(inc),
+          sub: `${inc.hours}h × ${formatGBP(inc.rate)} • Staff: ${resolveStaffName(inc)}`,
+          method: inc.method,
+          amount: Number(inc.total) || 0
+        });
+      });
+
+      expensesArr.forEach(exp => {
+        list.push({
+          kind: 'expense',
+          id: exp.id,
+          date: exp.date,
+          title: exp.description,
+          sub: 'Gasto registrado',
+          method: exp.method,
+          amount: Number(exp.amount) || 0
+        });
+      });
+
+      list.sort((a, b) => b.date.localeCompare(a.date));
+
+      if (countId) {
+        const el = document.getElementById(countId);
+        if (el) el.textContent = `${list.length} ${list.length === 1 ? 'registro' : 'registros'}`;
+      }
+
+      if (list.length === 0) {
+        container.innerHTML = `<p class="text-xs text-slate-400 text-center py-6">No hay registros en este periodo.</p>`;
+        return;
+      }
+
+      container.innerHTML = list.map(item => {
+        const isInc = item.kind === 'income';
+        const methodPill = item.method === 'Cash'
+          ? `<span class="text-[10px] font-bold bg-amber-100 text-amber-800 px-1.5 py-0.5 rounded-md">💵 Cash</span>`
+          : `<span class="text-[10px] font-bold bg-sky-100 text-sky-800 px-1.5 py-0.5 rounded-md">🏦 Transf.</span>`;
+
+        return `
+          <div class="py-3 flex items-center justify-between gap-2">
+            <div class="min-w-0 flex-1">
+              <div class="flex items-center gap-1.5">
+                <span class="w-2 h-2 rounded-full shrink-0 ${isInc ? 'bg-emerald-500' : 'bg-rose-500'}"></span>
+                <p class="text-xs font-bold text-slate-800 truncate">${escapeHTML(item.title)}</p>
+              </div>
+              <p class="text-[11px] text-slate-500 truncate mt-0.5">${escapeHTML(item.sub)}</p>
+              <div class="flex items-center gap-2 mt-1">
+                <span class="text-[10px] font-semibold text-slate-400">${formatShortDate(item.date)}</span>
+                ${methodPill}
+              </div>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <span class="text-sm font-black ${isInc ? 'text-emerald-600' : 'text-rose-600'} mr-1">
+                ${isInc ? '+' : '-'}${formatGBP(item.amount)}
+              </span>
+              <button onclick="startEditTransaction('${item.kind}', '${item.id}')" class="p-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs transition" title="Editar">✏️</button>
+              <button onclick="deleteTransaction('${item.kind}', '${item.id}')" class="p-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 text-xs transition" title="Eliminar">🗑️</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function deleteTransaction(kind, id) {
+      if (kind === 'income') {
+        db.incomes = db.incomes.filter(i => i.id !== id);
+      } else {
+        db.expenses = db.expenses.filter(e => e.id !== id);
+      }
+      saveDB();
+      renderHome();
+      renderReports();
+      showToast('Registro eliminado', '🗑️');
+    }
+
+    // =========================================================================
+    // 7. REGISTRO Y EDICIÓN DE INGRESOS Y GASTOS ("REGISTRAR")
+    // =========================================================================
+    function setRegisterFormType(type) {
+      const fInc = document.getElementById('form-income');
+      const fExp = document.getElementById('form-expense');
+      const bInc = document.getElementById('btn-reg-income');
+      const bExp = document.getElementById('btn-reg-expense');
+
+      if (type === 'income') {
+        fInc.classList.remove('hidden');
+        fExp.classList.add('hidden');
+        bInc.className = 'py-2.5 px-4 rounded-xl text-sm font-bold transition shadow-2xs bg-emerald-600 text-white';
+        bExp.className = 'py-2.5 px-4 rounded-xl text-sm font-bold transition text-slate-600 hover:text-slate-900';
+      } else {
+        fExp.classList.remove('hidden');
+        fInc.classList.add('hidden');
+        bExp.className = 'py-2.5 px-4 rounded-xl text-sm font-bold transition shadow-2xs bg-rose-600 text-white';
+        bInc.className = 'py-2.5 px-4 rounded-xl text-sm font-bold transition text-slate-600 hover:text-slate-900';
+      }
+    }
+
+    function prepareRegisterTab() {
+      const today = getTodayISO();
+      if (!document.getElementById('inc-date').value) document.getElementById('inc-date').value = today;
+      if (!document.getElementById('exp-date').value) document.getElementById('exp-date').value = today;
+
+      const clientSel = document.getElementById('inc-client');
+      const prevClient = clientSel.value;
+      if (db.clients.length === 0) {
+        clientSel.innerHTML = `<option value="">-- Crea un cliente primero --</option>`;
+        document.getElementById('inc-rate').value = '0.00';
+      } else {
+        clientSel.innerHTML = db.clients.map(c =>
+          `<option value="${c.id}" data-rate="${c.rate}">${escapeHTML(c.name)} (${formatGBP(c.rate)}/h)</option>`
+        ).join('');
+        if ([...clientSel.options].some(o => o.value === prevClient)) {
+          clientSel.value = prevClient;
+        }
+        if (!document.getElementById('inc-edit-id').value) {
+          onIncomeClientChange();
+        }
+      }
+
+      const staffSel = document.getElementById('inc-staff');
+      const prevStaff = staffSel.value;
+      if (db.staff.length === 0) {
+        staffSel.innerHTML = `<option value="">-- Crea un staff primero --</option>`;
+      } else {
+        staffSel.innerHTML = db.staff.map(s => `<option value="${s.id}">${escapeHTML(s.name)}</option>`).join('');
+        if ([...staffSel.options].some(o => o.value === prevStaff)) {
+          staffSel.value = prevStaff;
+        }
+      }
+
+      recalcIncomePreview();
+    }
+
+    function onIncomeClientChange() {
+      const sel = document.getElementById('inc-client');
+      const opt = sel.options[sel.selectedIndex];
+      if (opt && opt.dataset.rate !== undefined) {
+        document.getElementById('inc-rate').value = Number(opt.dataset.rate).toFixed(2);
+      }
+      recalcIncomePreview();
+    }
+
+    function setQuickHours(hrs) {
+      document.getElementById('inc-hours').value = hrs;
+      recalcIncomePreview();
+    }
+
+    function recalcIncomePreview() {
+      const hrs = parseFloat(document.getElementById('inc-hours').value) || 0;
+      const rate = parseFloat(document.getElementById('inc-rate').value) || 0;
+      document.getElementById('inc-total-preview').textContent = formatGBP(hrs * rate);
+    }
+
+    function toggleQuickNewClientBox(forceState = null) {
+      const box = document.getElementById('quick-client-box');
+      if (forceState === false) {
+        box.classList.add('hidden');
+      } else {
+        box.classList.toggle('hidden');
+      }
+    }
+
+    function saveQuickNewClient() {
+      const name = document.getElementById('qc-name').value.trim();
+      const rate = parseFloat(document.getElementById('qc-rate').value) || 0;
+      if (!name) {
+        showToast('Escribe el nombre del cliente', '⚠️');
+        return;
+      }
+      const newClient = {
+        id: 'cli_' + Date.now() + '_' + Math.random().toString(36).slice(2, 5),
+        name,
+        rate: Number(rate.toFixed(2))
+      };
+      db.clients.push(newClient);
+      saveDB();
+      document.getElementById('qc-name').value = '';
+      document.getElementById('qc-rate').value = '';
+      toggleQuickNewClientBox(false);
+      prepareRegisterTab();
+      document.getElementById('inc-client').value = newClient.id;
+      onIncomeClientChange();
+      showToast('Cliente creado y seleccionado');
+    }
+
+    function startEditTransaction(kind, id) {
+      switchTab('register');
+      if (kind === 'income') {
+        const inc = db.incomes.find(i => i.id === id);
+        if (!inc) return;
+        setRegisterFormType('income');
+        prepareRegisterTab();
+        document.getElementById('inc-edit-id').value = inc.id;
+        document.getElementById('form-income-title').textContent = 'Editar Ingreso';
+        document.getElementById('btn-submit-income').textContent = 'Actualizar Ingreso (£)';
+        document.getElementById('btn-cancel-inc-edit').classList.remove('hidden');
+
+        document.getElementById('inc-date').value = inc.date;
+        if ([...document.getElementById('inc-client').options].some(o => o.value === inc.clientId)) {
+          document.getElementById('inc-client').value = inc.clientId;
+        }
+        document.getElementById('inc-hours').value = inc.hours;
+        document.getElementById('inc-rate').value = Number(inc.rate).toFixed(2);
+        const methodRadio = document.querySelector(`input[name="inc-method"][value="${inc.method}"]`);
+        if (methodRadio) methodRadio.checked = true;
+        if ([...document.getElementById('inc-staff').options].some(o => o.value === inc.staffId)) {
+          document.getElementById('inc-staff').value = inc.staffId;
+        }
+        recalcIncomePreview();
+      } else {
+        const exp = db.expenses.find(e => e.id === id);
+        if (!exp) return;
+        setRegisterFormType('expense');
+        document.getElementById('exp-edit-id').value = exp.id;
+        document.getElementById('form-expense-title').textContent = 'Editar Gasto';
+        document.getElementById('btn-submit-expense').textContent = 'Actualizar Gasto (£)';
+        document.getElementById('btn-cancel-exp-edit').classList.remove('hidden');
+
+        document.getElementById('exp-date').value = exp.date;
+        document.getElementById('exp-desc').value = exp.description;
+        document.getElementById('exp-amount').value = Number(exp.amount).toFixed(2);
+        const expRadio = document.querySelector(`input[name="exp-method"][value="${exp.method}"]`);
+        if (expRadio) expRadio.checked = true;
+      }
+    }
+
+    function cancelEditForm(kind, resetFields = true) {
+      if (kind === 'income') {
+        document.getElementById('inc-edit-id').value = '';
+        document.getElementById('form-income-title').textContent = 'Registrar Ingreso';
+        document.getElementById('btn-submit-income').textContent = 'Guardar Ingreso (£)';
+        document.getElementById('btn-cancel-inc-edit').classList.add('hidden');
+        if (resetFields) {
+          document.getElementById('inc-hours').value = '2';
+          onIncomeClientChange();
+        }
+      } else {
+        document.getElementById('exp-edit-id').value = '';
+        document.getElementById('form-expense-title').textContent = 'Registrar Gasto';
+        document.getElementById('btn-submit-expense').textContent = 'Guardar Gasto (£)';
+        document.getElementById('btn-cancel-exp-edit').classList.add('hidden');
+        if (resetFields) {
+          document.getElementById('exp-desc').value = '';
+          document.getElementById('exp-amount').value = '';
+        }
+      }
+    }
+
+    function handleSaveIncome(e) {
+      e.preventDefault();
+      const editId = document.getElementById('inc-edit-id').value;
+      const date = document.getElementById('inc-date').value;
+      const clientId = document.getElementById('inc-client').value;
+      const staffId = document.getElementById('inc-staff').value;
+
+      if (!clientId || !staffId) {
+        showToast('Selecciona un cliente y un miembro del Staff', '⚠️');
+        return;
+      }
+
+      const hours = parseFloat(document.getElementById('inc-hours').value) || 0;
+      const rate = parseFloat(document.getElementById('inc-rate').value) || 0;
+      const total = Number((hours * rate).toFixed(2));
+      const method = document.querySelector('input[name="inc-method"]:checked').value;
+      const clientObj = db.clients.find(c => c.id === clientId);
+      const staffObj = db.staff.find(s => s.id === staffId);
+
+      if (editId) {
+        const existing = db.incomes.find(i => i.id === editId);
+        if (existing) {
+          existing.date = date;
+          existing.clientId = clientId;
+          existing.clientName = clientObj ? clientObj.name : existing.clientName;
+          existing.hours = hours;
+          existing.rate = rate;
+          existing.total = total;
+          existing.method = method;
+          existing.staffId = staffId;
+          existing.staffName = staffObj ? staffObj.name : existing.staffName;
+        }
+        cancelEditForm('income');
+        showToast('Ingreso actualizado', '💷');
+      } else {
+        db.incomes.push({
+          id: 'inc_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+          date,
+          clientId,
+          clientName: clientObj ? clientObj.name : 'Cliente',
+          hours,
+          rate,
+          total,
+          method,
+          staffId,
+          staffName: staffObj ? staffObj.name : 'Staff'
+        });
+        showToast(`Ingreso de ${formatGBP(total)} guardado`, '💷');
+      }
+
+      saveDB();
+      document.getElementById('home-selected-date').value = date;
+      switchTab('home');
+    }
+
+    function handleSaveExpense(e) {
+      e.preventDefault();
+      const editId = document.getElementById('exp-edit-id').value;
+      const date = document.getElementById('exp-date').value;
+      const description = document.getElementById('exp-desc').value.trim();
+      const amount = parseFloat(document.getElementById('exp-amount').value) || 0;
+      const method = document.querySelector('input[name="exp-method"]:checked').value;
+
+      if (!description || amount <= 0) return;
+
+      if (editId) {
+        const existing = db.expenses.find(x => x.id === editId);
+        if (existing) {
+          existing.date = date;
+          existing.description = description;
+          existing.amount = Number(amount.toFixed(2));
+          existing.method = method;
+        }
+        cancelEditForm('expense');
+        showToast('Gasto actualizado', '🧾');
+      } else {
+        db.expenses.push({
+          id: 'exp_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+          date,
+          description,
+          amount: Number(amount.toFixed(2)),
+          method
+        });
+        document.getElementById('exp-desc').value = '';
+        document.getElementById('exp-amount').value = '';
+        showToast(`Gasto de ${formatGBP(amount)} guardado`, '🧾');
+      }
+
+      saveDB();
+      document.getElementById('home-selected-date').value = date;
+      switchTab('home');
+    }
+
+    // =========================================================================
+    // 8. GESTIÓN DE CLIENTES Y STAFF ("CLIENTES & STAFF")
+    // =========================================================================
+    function setDirectorySubTab(sub) {
+      const cSec = document.getElementById('dir-clients-section');
+      const sSec = document.getElementById('dir-staff-section');
+      const cBtn = document.getElementById('subtab-clients-btn');
+      const sBtn = document.getElementById('subtab-staff-btn');
+
+      if (sub === 'clients') {
+        cSec.classList.remove('hidden');
+        sSec.classList.add('hidden');
+        cBtn.className = 'py-2.5 px-4 rounded-xl text-sm font-bold transition bg-slate-900 text-white shadow-2xs';
+        sBtn.className = 'py-2.5 px-4 rounded-xl text-sm font-bold transition text-slate-600 hover:text-slate-900';
+      } else {
+        sSec.classList.remove('hidden');
+        cSec.classList.add('hidden');
+        sBtn.className = 'py-2.5 px-4 rounded-xl text-sm font-bold transition bg-slate-900 text-white shadow-2xs';
+        cBtn.className = 'py-2.5 px-4 rounded-xl text-sm font-bold transition text-slate-600 hover:text-slate-900';
+      }
+    }
+
+    function renderDirectory() {
+      const clientsEl = document.getElementById('clients-list');
+      if (db.clients.length === 0) {
+        clientsEl.innerHTML = `<p class="text-xs text-slate-400 text-center py-4">No hay clientes registrados.</p>`;
+      } else {
+        clientsEl.innerHTML = db.clients.map(c => `
+          <div class="py-3 flex items-center justify-between gap-2">
+            <div>
+              <p class="text-sm font-bold text-slate-800">${escapeHTML(c.name)}</p>
+              <p class="text-xs font-bold text-emerald-600">${formatGBP(c.rate)} / hora</p>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <button onclick="openEditClientModal('${c.id}')" class="px-2.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition">✏️ Editar</button>
+              <button onclick="deleteClient('${c.id}')" class="p-1.5 rounded-xl text-slate-400 hover:text-rose-600 hover:bg-rose-50 text-xs transition" title="Eliminar">🗑️</button>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      const staffEl = document.getElementById('staff-list');
+      if (db.staff.length === 0) {
+        staffEl.innerHTML = `<p class="text-xs text-slate-400 text-center py-4">No hay integrantes en Staff.</p>`;
+      } else {
+        staffEl.innerHTML = db.staff.map(s => `
+          <div class="py-3 flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2.5">
+              <div class="w-8 h-8 rounded-full bg-indigo-100 text-indigo-800 text-xs font-extrabold flex items-center justify-center">
+                ${escapeHTML(s.name.charAt(0).toUpperCase())}
+              </div>
+              <p class="text-sm font-bold text-slate-800">${escapeHTML(s.name)}</p>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <button onclick="openEditStaffModal('${s.id}')" class="px-2.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition">✏️ Editar</button>
+              <button onclick="deleteStaff('${s.id}')" class="p-1.5 rounded-xl text-slate-400 hover:text-rose-600 hover:bg-rose-50 text-xs transition" title="Eliminar">🗑️</button>
+            </div>
+          </div>
+        `).join('');
+      }
+    }
+
+    function handleAddClient(e) {
+      e.preventDefault();
+      const name = document.getElementById('new-client-name').value.trim();
+      const rate = parseFloat(document.getElementById('new-client-rate').value) || 0;
+      if (!name) return;
+
+      db.clients.push({
+        id: 'cli_' + Date.now() + '_' + Math.random().toString(36).slice(2, 5),
+        name,
+        rate: Number(rate.toFixed(2))
+      });
+
+      saveDB();
+      document.getElementById('new-client-name').value = '';
+      document.getElementById('new-client-rate').value = '';
+      renderDirectory();
+      showToast('Cliente agregado');
+    }
+
+    function handleAddStaff(e) {
+      e.preventDefault();
+      const name = document.getElementById('new-staff-name').value.trim();
+      if (!name) return;
+
+      db.staff.push({
+        id: 'stf_' + Date.now() + '_' + Math.random().toString(36).slice(2, 5),
+        name
+      });
+
+      saveDB();
+      document.getElementById('new-staff-name').value = '';
+      renderDirectory();
+      populateReportStaffDropdown();
+      showToast('Staff agregado');
+    }
+
+    function deleteClient(id) {
+      db.clients = db.clients.filter(c => c.id !== id);
+      saveDB();
+      renderDirectory();
+      showToast('Cliente eliminado', '🗑️');
+    }
+
+    function deleteStaff(id) {
+      db.staff = db.staff.filter(s => s.id !== id);
+      saveDB();
+      renderDirectory();
+      populateReportStaffDropdown();
+      showToast('Miembro del Staff eliminado', '🗑️');
+    }
+
+    function openEditClientModal(clientId) {
+      const client = db.clients.find(c => c.id === clientId);
+      if (!client) return;
+      dirModalState = { kind: 'client', id: clientId };
+      document.getElementById('dir-modal-title').textContent = 'Editar Cliente';
+      document.getElementById('dir-modal-fields').innerHTML = `
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Nombre del Cliente</label>
+          <input type="text" id="dm-client-name" value="${escapeHTML(client.name)}" required class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm font-medium focus:outline-none focus:border-slate-900">
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Precio por hora (£)</label>
+          <input type="number" id="dm-client-rate" step="0.01" min="0" value="${client.rate}" required class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm font-bold focus:outline-none focus:border-slate-900">
+        </div>
+      `;
+      document.getElementById('directory-edit-modal').classList.remove('hidden');
+    }
+
+    function openEditStaffModal(staffId) {
+      const member = db.staff.find(s => s.id === staffId);
+      if (!member) return;
+      dirModalState = { kind: 'staff', id: staffId };
+      document.getElementById('dir-modal-title').textContent = 'Editar Miembro del Staff';
+      document.getElementById('dir-modal-fields').innerHTML = `
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Nombre del Trabajador</label>
+          <input type="text" id="dm-staff-name" value="${escapeHTML(member.name)}" required class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm font-medium focus:outline-none focus:border-slate-900">
+          <p class="text-[11px] text-slate-400 mt-1">Se actualizará automáticamente en todo el historial.</p>
+        </div>
+      `;
+      document.getElementById('directory-edit-modal').classList.remove('hidden');
+    }
+
+    function closeDirectoryModal() {
+      document.getElementById('directory-edit-modal').classList.add('hidden');
+      dirModalState = null;
+    }
+
+    function handleDirectoryModalSubmit(e) {
+      e.preventDefault();
+      if (!dirModalState) return;
+
+      if (dirModalState.kind === 'client') {
+        const client = db.clients.find(c => c.id === dirModalState.id);
+        if (client) {
+          const newName = document.getElementById('dm-client-name').value.trim();
+          const newRate = Number((parseFloat(document.getElementById('dm-client-rate').value) || 0).toFixed(2));
+          client.name = newName;
+          client.rate = newRate;
+          // Actualizar nombre en todo el historial vinculado
+          db.incomes.forEach(inc => {
+            if (inc.clientId === client.id) inc.clientName = newName;
+          });
+        }
+        showToast('Cliente e historial actualizados');
+      } else if (dirModalState.kind === 'staff') {
+        const member = db.staff.find(s => s.id === dirModalState.id);
+        if (member) {
+          const newName = document.getElementById('dm-staff-name').value.trim();
+          member.name = newName;
+          // Actualizar nombre en todo el historial vinculado
+          db.incomes.forEach(inc => {
+            if (inc.staffId === member.id) inc.staffName = newName;
+          });
+        }
+        populateReportStaffDropdown();
+        showToast('Staff e historial actualizados');
+      }
+
+      saveDB();
+      closeDirectoryModal();
+      renderDirectory();
+      renderHome();
+      renderReports();
+    }
+
+    // =========================================================================
+    // 9. BACKUP MANUAL POR CORREO (fers.rmg@gmail.com), CLIPBOARD, CSV Y JSON
+    // =========================================================================
+    function generateTextSummary() {
+      const today = getTodayISO();
+      const totalInc = db.incomes.reduce((acc, i) => acc + (Number(i.total) || 0), 0);
+      const totalIncCash = db.incomes.filter(i => i.method === 'Cash').reduce((acc, i) => acc + (Number(i.total) || 0), 0);
+      const totalIncTransf = db.incomes.filter(i => i.method !== 'Cash').reduce((acc, i) => acc + (Number(i.total) || 0), 0);
+      const totalExp = db.expenses.reduce((acc, e) => acc + (Number(e.amount) || 0), 0);
+      const net = totalInc - totalExp;
+
+      const staffBreakdown = db.staff.map(s => {
+        const items = db.incomes.filter(i => i.staffId === s.id);
+        const sum = items.reduce((a, b) => a + (Number(b.total) || 0), 0);
+        const hrs = items.reduce((a, b) => a + (Number(b.hours) || 0), 0);
+        return `- ${s.name}: ${formatGBP(sum)} (${hrs} hrs)`;
+      }).join('\n');
+
+      return (
+        `RESUMEN BACKUP — BUSINESS F&M (FIM)\n` +
+        `Fecha: ${today}\n` +
+        `----------------------------------------\n` +
+        `Ingresos Totales: ${formatGBP(totalInc)} (Cash: ${formatGBP(totalIncCash)} | Transferencia: ${formatGBP(totalIncTransf)})\n` +
+        `Gastos Totales: ${formatGBP(totalExp)}\n` +
+        `Profit Neto Acumulado: ${formatGBP(net)}\n\n` +
+        `DESGLOSE POR STAFF:\n` +
+        `${staffBreakdown || '- Sin staff registrado'}\n` +
+        `----------------------------------------\n` +
+        `Clientes registrados: ${db.clients.length} | Movimientos: ${db.incomes.length} ingresos, ${db.expenses.length} gastos.`
+      );
+    }
+
+    function downloadJSONBackup() {
+      const today = getTodayISO();
+      const filename = `Business_FM_Backup_${today}.json`;
+      const payload = {
+        app: 'Business F&M',
+        brandMark: 'FIM',
+        currency: 'GBP',
+        exportedAt: new Date().toISOString(),
+        data: db
+      };
+      triggerFileDownload(JSON.stringify(payload, null, 2), filename, 'application/json');
+      showToast(`Descargado ${filename}`, '💾');
+      return filename;
+    }
+
+    function sendBackupToEmail() {
+      const today = getTodayISO();
+      const filename = downloadJSONBackup();
+      const summary = generateTextSummary();
+      const subject = encodeURIComponent(`Backup Business F&M - ${today}`);
+      const body = encodeURIComponent(
+        `${summary}\n\n` +
+        `Archivo de respaldo JSON descargado en tu dispositivo: ${filename}\n` +
+        `(Por favor adjunta el archivo ${filename} antes de enviar este correo).`
+      );
+      window.location.href = `mailto:${BACKUP_EMAIL}?subject=${subject}&body=${body}`;
+      showToast(`Abriendo correo para ${BACKUP_EMAIL}`, '✉️');
+    }
+
+    function copySummaryToClipboard() {
+      const summary = generateTextSummary();
+      const textarea = document.createElement('textarea');
+      textarea.value = summary;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand('copy');
+        showToast('Resumen copiado al portapapeles', '📋');
+      } catch (err) {
+        showToast('No se pudo copiar el resumen', '⚠️');
+      }
+      document.body.removeChild(textarea);
+    }
+
+    function exportCurrentReportCSV() {
+      const { start, end } = getReportDateRange();
+      const selectedStaff = document.getElementById('report-staff-select').value || 'ALL';
+
+      let filteredIncomes = db.incomes.filter(i => i.date >= start && i.date <= end);
+      if (selectedStaff !== 'ALL') {
+        filteredIncomes = filteredIncomes.filter(i => i.staffId === selectedStaff);
+      }
+      const filteredExpenses = selectedStaff === 'ALL'
+        ? db.expenses.filter(e => e.date >= start && e.date <= end)
+        : [];
+
+      let csv = 'Tipo,Fecha,Cliente o Concepto,Horas,Precio/Hora (GBP),Monto (GBP),Forma de Pago,Staff\n';
+      filteredIncomes.forEach(i => {
+        csv += `Ingreso,${i.date},"${resolveClientName(i)}",${i.hours},${i.rate},${i.total},${i.method},"${resolveStaffName(i)}"\n`;
+      });
+      filteredExpenses.forEach(e => {
+        csv += `Gasto,${e.date},"${e.description}",,,-${e.amount},${e.method},"General"\n`;
+      });
+
+      triggerFileDownload(csv, `Business_FM_Reporte_${start}_a_${end}.csv`, 'text/csv;charset=utf-8;');
+      showToast('Reporte CSV descargado', '📊');
+    }
+
+    function importBackupJSON(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = function(ev) {
+        try {
+          const parsed = JSON.parse(ev.target.result);
+          const source = parsed.data && typeof parsed.data === 'object' ? parsed.data : parsed;
+          if (source && Array.isArray(source.clients) && Array.isArray(source.staff) && Array.isArray(source.incomes) && Array.isArray(source.expenses)) {
+            db = source;
+            saveDB();
+            populateReportStaffDropdown();
+            renderHome();
+            renderReports();
+            renderDirectory();
+            showToast('Backup restaurado correctamente', '📂');
+          } else {
+            showToast('El archivo JSON no tiene un formato válido', '⚠️');
+          }
+        } catch (err) {
+          showToast('Error al procesar el archivo JSON', '⚠️');
+        }
+      };
+      reader.readAsText(file);
+      event.target.value = '';
+    }
+
+    function openResetConfirmModal() {
+      document.getElementById('confirm-modal-title').textContent = 'Limpiar datos y empezar en cero';
+      document.getElementById('confirm-modal-desc').textContent = 'Se eliminarán todos los clientes, staff, ingresos y gastos actuales de este dispositivo. ¿Deseas continuar?';
+      const okBtn = document.getElementById('confirm-modal-ok-btn');
+      okBtn.onclick = function() {
+        db = { clients: [], staff: [], incomes: [], expenses: [] };
+        saveDB();
+        populateReportStaffDropdown();
+        renderHome();
+        renderReports();
+        renderDirectory();
+        closeConfirmModal();
+        showToast('Base de datos reiniciada en cero', '🧹');
+      };
+      document.getElementById('confirm-modal').classList.remove('hidden');
+    }
+
+    function closeConfirmModal() {
+      document.getElementById('confirm-modal').classList.add('hidden');
+    }
+
+    function triggerFileDownload(content, filename, mimeType) {
+      const blob = new Blob([content], { type: mimeType });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    // =========================================================================
+    // 10. INICIALIZACIÓN DE LA APLICACIÓN
+    // =========================================================================
+    window.addEventListener('DOMContentLoaded', () => {
+      document.getElementById('home-selected-date').value = getTodayISO();
+      setReportPeriod('daily');
+      setReportTxFilter('all');
+      populateReportStaffDropdown();
+      switchTab('home');
+    });
+  </script>
+</body>
+</html>
