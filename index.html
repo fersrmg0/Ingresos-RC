@@ -58,14 +58,8 @@
           <!-- Monograma Estilizado FIM con I elegante tipo marca -->
           <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-emerald-400 via-teal-500 to-sky-500 p-[2px] shadow-lg shadow-emerald-500/20 shrink-0">
             <div class="w-full h-full bg-slate-950 rounded-[14px] flex items-center justify-center">
-              <svg viewBox="0 0 68 44" class="w-9 h-6" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="FIM">
-                <!-- F geométrica -->
-                <path d="M7 8H24L22.5 13H13V19.5H20.8L19.4 24.5H12L9.6 36H4.2L7 8Z" fill="#34D399"/>
-                <!-- I estilizada con remates serif y punto superior -->
-                <path d="M29.5 13.5H36.5L36 16.5H34.2L31.6 33H33.5L33 36H26L26.5 33H28.3L30.9 16.5H29L29.5 13.5Z" fill="#FFFFFF"/>
-                <circle cx="34.2" cy="8.2" r="2.6" fill="#38BDF8"/>
-                <!-- M arquitectónica -->
-                <path d="M40.5 8H46.6L49 23.2L55.8 8H61.5L57.2 36H52.2L54.9 17.5L48.9 31H46.1L44.1 17.5L41.4 36H36.5L40.5 8Z" fill="#93C5FD"/>
+              <svg viewBox="0 0 100 44" class="w-9 h-6" xmlns="http://www.w3.org/2000/svg" aria-label="BFiM">
+                <text x="50" y="33" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-weight="900" font-size="30" letter-spacing="-1"><tspan fill="#34D399">B</tspan><tspan fill="#34D399">F</tspan><tspan fill="#38BDF8" font-family="'Playfair Display', serif" font-style="italic">i</tspan><tspan fill="#93C5FD">M</tspan></text>
               </svg>
             </div>
           </div>
@@ -75,7 +69,7 @@
               Business F&amp;M
             </h1>
             <span class="px-2 py-0.5 rounded-lg bg-white/10 border border-white/15 text-[11px] font-extrabold tracking-tight text-emerald-300 flex items-center">
-              F<span class="serif-brand-i text-sky-300 mx-[1px] text-xs">I</span>M
+              BF<span class="serif-brand-i text-sky-300 mx-[1px] text-xs">i</span>M
             </span>
           </div>
         </div>
@@ -429,9 +423,16 @@
             </div>
           </div>
 
-          <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-3.5 flex items-center justify-between">
-            <span class="text-xs font-extrabold text-emerald-800 uppercase tracking-wide">Total Ingreso:</span>
-            <span id="inc-total-preview" class="text-2xl font-black text-emerald-700">£0.00</span>
+          <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-3.5 space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <label for="inc-total" class="text-xs font-extrabold text-emerald-800 uppercase tracking-wide">Total pagado (£)</label>
+              <button type="button" id="btn-recalc-total" onclick="resetIncomeTotalAuto()" class="hidden text-[11px] font-bold text-emerald-800 bg-white border border-emerald-300 rounded-lg px-2 py-1">↺ Recalcular</button>
+            </div>
+            <div class="relative">
+              <span class="absolute left-3.5 top-2.5 text-emerald-700 font-black text-lg">£</span>
+              <input type="number" id="inc-total" step="0.01" min="0" inputmode="decimal" oninput="onIncomeTotalManual()" required class="w-full bg-white border border-emerald-300 rounded-2xl pl-9 pr-4 py-2.5 text-2xl font-black text-emerald-700 focus:outline-none focus:border-emerald-500" />
+            </div>
+            <p id="inc-total-hint" class="text-[10px] text-emerald-700/80">Automático: horas × precio. Puedes escribir otro total si el cliente pagó una cantidad distinta.</p>
           </div>
 
           <div>
@@ -763,7 +764,7 @@
     // =========================================================================
     (function setupPWAManifest() {
       try {
-        const iconSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192"><rect width="192" height="192" rx="42" fill="#0f172a"/><text x="50%" y="56%" dominant-baseline="middle" text-anchor="middle" fill="#34d399" font-family="sans-serif" font-weight="900" font-size="68">FIM</text></svg>`;
+        const iconSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192"><rect width="192" height="192" rx="42" fill="#0f172a"/><text x="50%" y="56%" dominant-baseline="middle" text-anchor="middle" fill="#34d399" font-family="sans-serif" font-weight="900" font-size="54">BFiM</text></svg>`;
         const iconUrl = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(iconSvg);
         const manifest = {
           name: 'Business F&M',
@@ -897,33 +898,7 @@
     }
 
     function getSeedDemoData() {
-      const today = getTodayISO();
-      const yesterday = getRelativeDateISO(-1);
-      const twoDaysAgo = getRelativeDateISO(-2);
-
-      return {
-        clients: [
-          { id: 'cli_1', name: 'Kensington Suites', rate: 30.00 },
-          { id: 'cli_2', name: 'Victoria Office Hub', rate: 35.00 },
-          { id: 'cli_3', name: 'Chelsea Studio', rate: 25.00 }
-        ],
-        staff: [
-          { id: 'stf_1', name: 'Carlos Mendoza' },
-          { id: 'stf_2', name: 'Laura Gómez' },
-          { id: 'stf_3', name: 'Sofía Ruiz' }
-        ],
-        incomes: [
-          { id: 'inc_1', date: today, clientId: 'cli_1', clientName: 'Kensington Suites', hours: 3, rate: 30.00, total: 90.00, method: 'Cash', staffId: 'stf_1', staffName: 'Carlos Mendoza' },
-          { id: 'inc_2', date: today, clientId: 'cli_2', clientName: 'Victoria Office Hub', hours: 2, rate: 35.00, total: 70.00, method: 'Transferencia', staffId: 'stf_2', staffName: 'Laura Gómez' },
-          { id: 'inc_3', date: today, clientId: 'cli_3', clientName: 'Chelsea Studio', hours: 2.5, rate: 25.00, total: 62.50, method: 'Cash', staffId: 'stf_3', staffName: 'Sofía Ruiz' },
-          { id: 'inc_4', date: yesterday, clientId: 'cli_2', clientName: 'Victoria Office Hub', hours: 4, rate: 35.00, total: 140.00, method: 'Transferencia', staffId: 'stf_1', staffName: 'Carlos Mendoza' },
-          { id: 'inc_5', date: twoDaysAgo, clientId: 'cli_1', clientName: 'Kensington Suites', hours: 3, rate: 30.00, total: 90.00, method: 'Cash', staffId: 'stf_2', staffName: 'Laura Gómez' }
-        ],
-        expenses: [
-          { id: 'exp_1', date: today, description: 'Insumos y suministros del día', amount: 22.50, method: 'Cash' },
-          { id: 'exp_2', date: yesterday, description: 'Transporte y materiales', amount: 28.00, method: 'Transferencia' }
-        ]
-      };
+      return { clients: [], staff: [], incomes: [], expenses: [] };
     }
 
     function loadDB() {
@@ -1506,10 +1481,32 @@
       recalcIncomePreview();
     }
 
+    let incTotalManual = false;
+
+    function setIncomeTotalMode(manual) {
+      incTotalManual = manual;
+      const btn = document.getElementById('btn-recalc-total');
+      const hint = document.getElementById('inc-total-hint');
+      if (btn) btn.classList.toggle('hidden', !manual);
+      if (hint) hint.textContent = manual
+        ? 'Total manual. Toca "Recalcular" para volver a horas × precio.'
+        : 'Automático: horas × precio. Puedes escribir otro total si el cliente pagó una cantidad distinta.';
+    }
+
     function recalcIncomePreview() {
+      if (incTotalManual) return;
       const hrs = parseFloat(document.getElementById('inc-hours').value) || 0;
       const rate = parseFloat(document.getElementById('inc-rate').value) || 0;
-      document.getElementById('inc-total-preview').textContent = formatGBP(hrs * rate);
+      document.getElementById('inc-total').value = (hrs * rate).toFixed(2);
+    }
+
+    function onIncomeTotalManual() {
+      setIncomeTotalMode(true);
+    }
+
+    function resetIncomeTotalAuto() {
+      setIncomeTotalMode(false);
+      recalcIncomePreview();
     }
 
     function toggleQuickNewClientBox(forceState = null) {
@@ -1567,7 +1564,10 @@
         if ([...document.getElementById('inc-staff').options].some(o => o.value === inc.staffId)) {
           document.getElementById('inc-staff').value = inc.staffId;
         }
-        recalcIncomePreview();
+        const autoTotal = Number((Number(inc.hours) * Number(inc.rate)).toFixed(2));
+        const savedTotal = Number(inc.total);
+        setIncomeTotalMode(Math.abs(autoTotal - savedTotal) > 0.004);
+        document.getElementById('inc-total').value = savedTotal.toFixed(2);
       } else {
         const exp = db.expenses.find(e => e.id === id);
         if (!exp) return;
@@ -1591,6 +1591,7 @@
         document.getElementById('form-income-title').textContent = 'Registrar Ingreso';
         document.getElementById('btn-submit-income').textContent = 'Guardar Ingreso (£)';
         document.getElementById('btn-cancel-inc-edit').classList.add('hidden');
+        setIncomeTotalMode(false);
         if (resetFields) {
           document.getElementById('inc-hours').value = '2';
           onIncomeClientChange();
@@ -1621,7 +1622,9 @@
 
       const hours = parseFloat(document.getElementById('inc-hours').value) || 0;
       const rate = parseFloat(document.getElementById('inc-rate').value) || 0;
-      const total = Number((hours * rate).toFixed(2));
+      const totalInput = parseFloat(document.getElementById('inc-total').value);
+      const total = Number((isNaN(totalInput) ? hours * rate : totalInput).toFixed(2));
+      if (total < 0) { showToast('El total no puede ser negativo', '⚠️'); return; }
       const method = document.querySelector('input[name="inc-method"]:checked').value;
       const clientObj = db.clients.find(c => c.id === clientId);
       const staffObj = db.staff.find(s => s.id === staffId);
@@ -1654,6 +1657,7 @@
           staffId,
           staffName: staffObj ? staffObj.name : 'Staff'
         });
+        setIncomeTotalMode(false);
         showToast(`Ingreso de ${formatGBP(total)} guardado`, '💷');
       }
 
@@ -1908,7 +1912,7 @@
       }).join('\n');
 
       return (
-        `RESUMEN BACKUP — BUSINESS F&M (FIM)\n` +
+        `RESUMEN BACKUP — BUSINESS F&M (BFiM)\n` +
         `Fecha: ${today}\n` +
         `----------------------------------------\n` +
         `Ingresos Totales: ${formatGBP(totalInc)} (Cash: ${formatGBP(totalIncCash)} | Transferencia: ${formatGBP(totalIncTransf)})\n` +
@@ -1926,7 +1930,7 @@
       const filename = `Business_FM_Backup_${today}.json`;
       const payload = {
         app: 'Business F&M',
-        brandMark: 'FIM',
+        brandMark: 'BFiM',
         currency: 'GBP',
         exportedAt: new Date().toISOString(),
         data: db
