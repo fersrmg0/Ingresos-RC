@@ -552,24 +552,46 @@
         <div id="dir-clients-section" class="space-y-4">
           <form onsubmit="handleAddClient(event)" class="bg-white p-4 rounded-3xl shadow-2xs border border-slate-200/80 space-y-3">
             <h3 class="text-sm font-bold text-slate-800">Agregar Nuevo Cliente</h3>
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
-              <div class="sm:col-span-2">
-                <input type="text" id="new-client-name" placeholder="Nombre del cliente" required class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm font-medium focus:outline-none focus:border-slate-900">
+            <input type="text" id="new-client-name" placeholder="Nombre del cliente" required class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm font-bold focus:outline-none focus:border-slate-900">
+            <div class="grid grid-cols-3 gap-2">
+              <div>
+                <label class="block text-[11px] font-bold text-slate-500 mb-1">Precio/hora (£)</label>
+                <input type="number" id="new-client-rate" step="0.01" min="0" inputmode="decimal" placeholder="25" required class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm font-bold focus:outline-none focus:border-slate-900">
               </div>
-              <div class="relative">
-                <span class="absolute left-3 top-2.5 text-slate-400 font-bold text-sm">£</span>
-                <input type="number" id="new-client-rate" step="0.01" min="0" placeholder="Precio/h" required class="w-full bg-slate-50 border border-slate-200 rounded-xl pl-7 pr-3 py-2.5 text-sm font-bold focus:outline-none focus:border-slate-900">
+              <div>
+                <label class="block text-[11px] font-bold text-slate-500 mb-1">Horas</label>
+                <input type="number" id="new-client-hours" step="0.25" min="0" inputmode="decimal" placeholder="3" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm font-bold focus:outline-none focus:border-slate-900">
+              </div>
+              <div>
+                <label class="block text-[11px] font-bold text-slate-500 mb-1">Veces al mes</label>
+                <input type="number" id="new-client-visits" step="1" min="0" max="31" inputmode="numeric" placeholder="4" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm font-bold focus:outline-none focus:border-slate-900">
               </div>
             </div>
+            <div class="grid grid-cols-3 gap-2">
+              <button type="button" onclick="document.getElementById('new-client-visits').value=4" class="py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-[11px] font-bold text-slate-700 leading-tight">Semanal<span class="block font-semibold text-slate-400">4 veces</span></button>
+              <button type="button" onclick="document.getElementById('new-client-visits').value=2" class="py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-[11px] font-bold text-slate-700 leading-tight">Cada 15 días<span class="block font-semibold text-slate-400">2 veces</span></button>
+              <button type="button" onclick="document.getElementById('new-client-visits').value=1" class="py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-[11px] font-bold text-slate-700 leading-tight">Mensual<span class="block font-semibold text-slate-400">1 vez</span></button>
+            </div>
+            <p class="text-[11px] text-slate-400">Horas y veces al mes son opcionales. Con ellas se calcula el ingreso mensual: precio × horas × veces al mes.</p>
             <button type="submit" class="w-full py-2.5 bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold rounded-xl transition">
               ＋ Guardar Cliente
             </button>
           </form>
 
+          <div class="bg-gradient-to-br from-indigo-950 via-slate-900 to-slate-900 text-white p-5 rounded-3xl shadow-lg space-y-3">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-300">Ingreso mensual estimado</span>
+            <p id="dir-month-total" class="text-3xl font-black tracking-tight">£0.00</p>
+            <div class="flex gap-6 border-t border-white/15 pt-3">
+              <div><span class="block text-[11px] text-slate-300">Clientes activos</span><strong id="dir-active-clients" class="text-base font-bold">0</strong></div>
+              <div><span class="block text-[11px] text-slate-300">Horas al mes</span><strong id="dir-month-hours" class="text-base font-bold">0 hrs</strong></div>
+            </div>
+            <button type="button" onclick="exportClientsCSV()" class="w-full py-2.5 rounded-2xl bg-emerald-500 hover:bg-emerald-600 text-slate-950 text-xs font-extrabold transition">📊 Descargar clientes (Excel)</button>
+          </div>
+
           <div class="bg-white p-4 rounded-3xl shadow-2xs border border-slate-200/80 space-y-2.5">
             <div class="flex items-center justify-between">
               <h3 class="text-sm font-bold text-slate-800">Clientes Registrados</h3>
-              <span class="text-[11px] text-slate-400">Edita nombre o precio/hora</span>
+              <span class="text-[11px] text-slate-400">Edita precio, horas o veces</span>
             </div>
             <div id="clients-list" class="divide-y divide-slate-100"></div>
           </div>
@@ -1726,24 +1748,78 @@
       }
     }
 
+    function visitsLabel(n) {
+      if (n === 4) return 'semanal';
+      if (n === 2) return 'cada 15 días';
+      if (n === 1) return 'mensual';
+      if (n > 0 && n % 4 === 0) return (n / 4) + ' por semana';
+      return '';
+    }
+
+    function renderClientSummary() {
+      let total = 0, hours = 0, active = 0;
+      db.clients.forEach(c => {
+        const h = Number(c.hours) || 0;
+        const v = Number(c.visits) || 0;
+        if (h > 0 && v > 0) {
+          active++;
+          hours += h * v;
+          total += (Number(c.rate) || 0) * h * v;
+        }
+      });
+      const t = document.getElementById('dir-month-total');
+      if (!t) return;
+      t.textContent = formatGBP(total);
+      document.getElementById('dir-active-clients').textContent = active;
+      document.getElementById('dir-month-hours').textContent = (Math.round(hours * 100) / 100) + ' hrs';
+    }
+
+    function exportClientsCSV() {
+      if (db.clients.length === 0) { showToast('Agrega al menos un cliente primero', '⚠️'); return; }
+      const q = v => '"' + String(v).replace(/"/g, '""') + '"';
+      let total = 0;
+      let csv = 'Cliente,Precio por hora (GBP),Horas,Veces al mes,Frecuencia,Ingreso mensual (GBP)\n';
+      db.clients.forEach(c => {
+        const h = Number(c.hours) || 0;
+        const v = Number(c.visits) || 0;
+        const m = (Number(c.rate) || 0) * h * v;
+        total += m;
+        csv += `${q(c.name)},${(Number(c.rate) || 0).toFixed(2)},${h},${v},${q(visitsLabel(v))},${m.toFixed(2)}\n`;
+      });
+      csv += `\n${q('TOTAL MENSUAL ESTIMADO')},,,,,${total.toFixed(2)}\n`;
+      triggerFileDownload('\ufeff' + csv, `Business_FM_Clientes_${getTodayISO()}.csv`, 'text/csv;charset=utf-8;');
+    }
+
     function renderDirectory() {
       const clientsEl = document.getElementById('clients-list');
       if (db.clients.length === 0) {
         clientsEl.innerHTML = `<p class="text-xs text-slate-400 text-center py-4">No hay clientes registrados.</p>`;
       } else {
-        clientsEl.innerHTML = db.clients.map(c => `
+        clientsEl.innerHTML = db.clients.map(c => {
+          const hrs = Number(c.hours) || 0;
+          const vis = Number(c.visits) || 0;
+          const monthly = (Number(c.rate) || 0) * hrs * vis;
+          const lbl = visitsLabel(vis);
+          const detail = (hrs > 0 && vis > 0)
+            ? `<p class="text-[11px] text-slate-500">${hrs} h × ${vis} ${vis === 1 ? 'vez' : 'veces'}/mes${lbl ? ' · ' + lbl : ''}</p>
+               <p class="text-xs font-extrabold text-indigo-700">${formatGBP(monthly)} / mes</p>`
+            : `<p class="text-[11px] text-amber-600">Sin horas / veces al mes</p>`;
+          return `
           <div class="py-3 flex items-center justify-between gap-2">
-            <div>
-              <p class="text-sm font-bold text-slate-800">${escapeHTML(c.name)}</p>
+            <div class="min-w-0">
+              <p class="text-sm font-bold text-slate-800 break-words">${escapeHTML(c.name)}</p>
               <p class="text-xs font-bold text-emerald-600">${formatGBP(c.rate)} / hora</p>
+              ${detail}
             </div>
             <div class="flex items-center gap-1.5">
               <button onclick="openEditClientModal('${c.id}')" class="px-2.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition">✏️ Editar</button>
               <button onclick="deleteClient('${c.id}')" class="p-1.5 rounded-xl text-slate-400 hover:text-rose-600 hover:bg-rose-50 text-xs transition" title="Eliminar">🗑️</button>
             </div>
           </div>
-        `).join('');
+        `;
+        }).join('');
       }
+      renderClientSummary();
 
       const staffEl = document.getElementById('staff-list');
       if (db.staff.length === 0) {
@@ -1770,17 +1846,23 @@
       e.preventDefault();
       const name = document.getElementById('new-client-name').value.trim();
       const rate = parseFloat(document.getElementById('new-client-rate').value) || 0;
+      const hours = parseFloat(document.getElementById('new-client-hours').value) || 0;
+      const visits = parseInt(document.getElementById('new-client-visits').value, 10) || 0;
       if (!name) return;
 
       db.clients.push({
         id: 'cli_' + Date.now() + '_' + Math.random().toString(36).slice(2, 5),
         name,
-        rate: Number(rate.toFixed(2))
+        rate: Number(rate.toFixed(2)),
+        hours,
+        visits
       });
 
       saveDB();
       document.getElementById('new-client-name').value = '';
       document.getElementById('new-client-rate').value = '';
+      document.getElementById('new-client-hours').value = '';
+      document.getElementById('new-client-visits').value = '';
       renderDirectory();
       showToast('Cliente agregado');
     }
@@ -1831,6 +1913,21 @@
           <label class="block text-xs font-bold text-slate-700 mb-1">Precio por hora (£)</label>
           <input type="number" id="dm-client-rate" step="0.01" min="0" value="${client.rate}" required class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm font-bold focus:outline-none focus:border-slate-900">
         </div>
+        <div class="grid grid-cols-2 gap-2">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Horas</label>
+            <input type="number" id="dm-client-hours" step="0.25" min="0" inputmode="decimal" value="${Number(client.hours) || ''}" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm font-bold focus:outline-none focus:border-slate-900">
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Veces al mes</label>
+            <input type="number" id="dm-client-visits" step="1" min="0" max="31" inputmode="numeric" value="${Number(client.visits) || ''}" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm font-bold focus:outline-none focus:border-slate-900">
+          </div>
+        </div>
+        <div class="grid grid-cols-3 gap-2">
+          <button type="button" onclick="document.getElementById('dm-client-visits').value=4" class="py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-[11px] font-bold text-slate-700 leading-tight">Semanal<span class="block font-semibold text-slate-400">4 veces</span></button>
+          <button type="button" onclick="document.getElementById('dm-client-visits').value=2" class="py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-[11px] font-bold text-slate-700 leading-tight">Cada 15 días<span class="block font-semibold text-slate-400">2 veces</span></button>
+          <button type="button" onclick="document.getElementById('dm-client-visits').value=1" class="py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-[11px] font-bold text-slate-700 leading-tight">Mensual<span class="block font-semibold text-slate-400">1 vez</span></button>
+        </div>
       `;
       document.getElementById('directory-edit-modal').classList.remove('hidden');
     }
@@ -1866,6 +1963,8 @@
           const newRate = Number((parseFloat(document.getElementById('dm-client-rate').value) || 0).toFixed(2));
           client.name = newName;
           client.rate = newRate;
+          client.hours = parseFloat(document.getElementById('dm-client-hours').value) || 0;
+          client.visits = parseInt(document.getElementById('dm-client-visits').value, 10) || 0;
           // Actualizar nombre en todo el historial vinculado
           db.incomes.forEach(inc => {
             if (inc.clientId === client.id) inc.clientName = newName;
